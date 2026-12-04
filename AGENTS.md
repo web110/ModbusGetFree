@@ -17,3 +17,12 @@
 ## 产品对标要求
 
 用户于 2026-11-06 明确：本软件对标 Modbus Poll，数据类型覆盖不能比它少，至少支持打开 .mbp 文件。相关实现需记录对标版本、类型覆盖和兼容性验证，不可只针对个别样例消除报错。
+
+## 每次改进同步版本和 Release
+
+用户于 2026-12-04 确认：每次软件改进或缺陷修复交付时，都要递增版本号并更新项目内 `Release/` 的便携版与更新包。
+
+- 同步修改 `src/AppBrand.cs` 的显示版本，以及 `src/UpdateService.cs` 的程序集版本和文件版本。沿用现有版本序列，保持三个版本对应，例如 `1.12` 与 `1.12.0.0`。
+- 更新 `docs/releases/v<版本>.md`，记录本次改动及验证情况。运行 `make-update-package.ps1`，同步根目录程序、`Release/ModbusGetFree.exe`、便携版说明和 `Release/ModbusGetFree-update.zip`。
+- 交付前核对根目录、便携版、更新包中的程序版本和文件一致性。更新包不包含用户偏好和数据文件。
+- 在线发布时，GitHub 正式 Release 的标签、更新包和程序版本必须一致。仓库内 Release 更新与 GitHub 正式发布的步骤见 [UPDATES.md](UPDATES.md)。

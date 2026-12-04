@@ -40,6 +40,12 @@ Run `ModbusGetFree.exe`. Build with `./build.ps1` in PowerShell using the Window
 
 Help Topics is built into the application. This README is developer documentation and is not linked from Help.
 
+## Workspace and serial requests
+
+- The application starts with an empty workspace. Edit, Setup, Functions, Display, and Window appear when you create or open a data window and disappear when you close the last one. File and connection commands remain available.
+- F8 opens Read/Write Definition during automatic polling. F6 queues a single request after the current exchange. In English, serial timeout messages use `Transmit timeout.` or `Response timeout.`.
+- Serial RTU functions 01–04 accept Slave ID 0 and wait for a device reply. Writes to ID 0 are broadcast. MBP v7, v9, and v12 retain ID 0 in read definitions.
+
 ## Assets
 
 The original MBGF four-letter product icon is in `assets/branding`. The toolbar PNG files in `assets/icons/active` are editable application assets. No extracted third-party icons, resource dumps or comparison documents are included.

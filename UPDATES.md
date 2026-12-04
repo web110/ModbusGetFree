@@ -16,11 +16,15 @@
 
 每次启动只检查一次 GitHub。连接失败或超时后，本次运行不重连、不重试，等下次启动再尝试，不影响串口通信。
 
+## 版本与 Release 交付
+
+每次软件改进或缺陷修复交付时递增版本，在 docs/releases/ 补充发版记录，并运行打包脚本同步 Release/ 的程序、说明和更新包。交付前核对三处 EXE（项目根目录、Release/、更新 ZIP）的版本与内容。提交仓库与创建 GitHub 正式 Release 是独立步骤。
+
 ## GitHub 发布要求
 
-1. 同步修改 `src/AppBrand.cs` 的 `Version` 和 `src/UpdateService.cs` 中两个程序集版本属性，例如 `1.11` / `1.11.0.0`。
-2. 运行 `./make-update-package.ps1`，生成 `release/ModbusGetFree-update.zip`。这是更新用压缩包，不包含用户设置和文档数据。
-3. 在 `github-repository.txt` 对应仓库发布正式 Release，标签为相同数字版本，例如 `v1.11`。草稿和预发行版不会触发更新。
+1. 同步修改 `src/AppBrand.cs` 的 `Version` 和 `src/UpdateService.cs` 中两个程序集版本属性，例如 `1.12` / `1.12.0.0`。
+2. 运行 `./make-update-package.ps1`，生成 `Release/ModbusGetFree-update.zip`。这是更新用压缩包，不包含用户设置和文档数据。
+3. 在 `github-repository.txt` 对应仓库发布正式 Release，标签为相同数字版本，例如 `v1.12`。草稿和预发行版不会触发更新。
 4. 将 `ModbusGetFree-update.zip` 上传为 Release 附件。只推送源码或修改 README 不会触发升级。更新包内 `ModbusGetFree.exe` 的程序集版本必须与标签一致。
 5. 优先选择名称精确为 `ModbusGetFree-update.zip` 的附件。没有此附件时，只允许唯一一个名称以 `ModbusGetFree` 开头、以 `.zip` 结尾的兼容包；多个候选包不会被随意选择。
 

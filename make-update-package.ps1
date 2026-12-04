@@ -17,7 +17,7 @@ try {
 Write-Output "Update package: $destination"
 
 # Keep the repository's ready-to-run Release directory in sync with the package.
-$runtimeFiles = @(Get-Item -LiteralPath "$PSScriptRoot\ModbusGetFree.exe", "$PSScriptRoot\LICENSE") + @(Get-ChildItem -LiteralPath "$PSScriptRoot\assets\branding" -Filter '*.ico') + @(Get-ChildItem -LiteralPath "$PSScriptRoot\assets\icons\active" -Filter '*.png')
+$runtimeFiles = @(Get-Item -LiteralPath "$PSScriptRoot\ModbusGetFree.exe", "$PSScriptRoot\LICENSE", "$PSScriptRoot\UPDATES.md") + @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter 'README*.md') + @(Get-ChildItem -LiteralPath "$PSScriptRoot\assets\branding" -Filter '*.ico') + @(Get-ChildItem -LiteralPath "$PSScriptRoot\assets\icons\active" -Filter '*.png')
 foreach ($file in $runtimeFiles) {
     $relative = $file.FullName.Substring($PSScriptRoot.Length + 1)
     $runtimeTarget = Join-Path $release $relative
