@@ -85,7 +85,8 @@ class RtuTests
         Reject(() => Modbus.Request(1, 16, 0, 124, new ushort[124]), "FC16 maximum 123");
         Reject(() => Modbus.Request(1, 15, 0, 1969, new ushort[1969]), "FC15 maximum 1968");
         Reject(() => Modbus.Request(1, 3, 65535, 2, null), "reject address overflow");
-        Reject(() => Modbus.Request(0, 3, 0, 1, null), "reject broadcast read");
+        Assert(Modbus.Hex(Modbus.Request(0, 3, 999, 1, null)) == "00 03 03 E7 00 01 35 A8",
+             "unit 0 FC03 matches Modbus Poll serial frame");
         Reject(() => Modbus.Request(1, 5, 0, 1, new ushort[] { 2 }), "reject invalid coil value");
         Reject(() => Modbus.Request(1, 16, 0, 2, new ushort[1]), "reject missing write values");
         string[] numbers = {
@@ -141,6 +142,12 @@ class RtuTests
         }
         byte[] read = Modbus.Request(3, 3, 40, 1, null);
         Assert(Modbus.Decode(await bus.Exchange(read, false), read, 1)[0] == 40, "slave storage isolated");
+        foreach (int function in new[] { 1, 2, 3, 4 })
+        {
+            byte[] zeroRead = Modbus.Request(0, function, 999, 1, null);
+            Assert(Modbus.Decode(await bus.Exchange(zeroRead, false), zeroRead, 1)[0] ==
+                 (function <= 2 ? 1 : 999), "unit 0 read decodes FC" + function);
+        }
         byte[] broadcast = Modbus.Request(0, 6, 100, 1, new ushort[] { 789 });
         Assert((await bus.Exchange(broadcast, false)).Length == 0, "broadcast does not await response");
         read = Modbus.Request(3, 3, 100, 1, null);
@@ -196,6 +203,15 @@ class RtuTests
         });
         await second.Execute(true);
         Assert(second.State.Values[1] == 1 && second.State.Values[0] == 0, "independent coil document");
+        using (var definition = new DefinitionDialog(first.State))
+        {
+            definition.Controls.Find("SlaveID", true).OfType<TextBox>().Single().Text = "0";
+            Assert(definition.ApplyState() && first.State.Unit == 0, "Read/Write Definition accepts unit 0");
+        }
+        first.State.Values[9] = ushort.MaxValue;
+        await first.Execute(true);
+        Assert(first.Errors == 0 && first.State.Values[9] == 9, "unit 0 response updates register grid");
+        first.State.Unit = 1;
         first.State.Disabled = true;
         int tx = first.Tx;
         await first.Execute(false);

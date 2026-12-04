@@ -140,7 +140,7 @@ namespace ModbusGetFree
                 }
                 finally
                 {
-                    send.Enabled = canSend != null && canSend();
+                    if (!IsDisposed) send.Enabled = canSend != null && canSend();
                 }
 
             };

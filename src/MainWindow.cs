@@ -66,7 +66,6 @@ namespace ModbusGetFree
             Interval = 20
         };
         TrafficWindow trafficForm;
-        DataWindow startupPlaceholder;
         readonly Queue<string> recent = new Queue<string>();
         int serial;
         bool scheduling;
@@ -136,9 +135,6 @@ namespace ModbusGetFree
                 Shown += async (s, e) =>
                 {
                     LoadPreferences();
-                    var initial = NewDocument(defaultDocument == null ? null : CloneDocument(defaultDocument));
-                    if (defaultDocument == null) startupPlaceholder = initial;
-                    dirty = false;
                     // Use the File > Open path after preferences and MDI initialization.
                     foreach (var file in startupFiles) OpenDocument(file);
                     if (autoConnect)
@@ -190,8 +186,6 @@ namespace ModbusGetFree
 
         public void MarkDirty()
         {
-            // 用户编辑或创建窗口后，不再把启动窗口当成可替换的占位窗口。
-            startupPlaceholder = null;
             dirty = true;
             Text = "ModbusGetFree — " + (workspacePath == null ? "Untitled" : Path.GetFileName(workspacePath)) + " *";
         }
@@ -245,7 +239,7 @@ namespace ModbusGetFree
             try
             {
                 var next = MdiChildren.OfType<DataWindow>().Where(d => !d.IsDisposed
-                    && !d.Busy && !d.State.Disabled && d.NextPoll <= DateTime.UtcNow).OrderBy(d => d.NextPoll).FirstOrDefault();
+                    && d.CanPoll && d.NextPoll <= DateTime.UtcNow).OrderBy(d => d.NextPoll).FirstOrDefault();
                 if (next != null)
                 {
                     await next.Execute(false);

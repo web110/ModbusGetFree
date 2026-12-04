@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -29,10 +29,12 @@ class StartupFileTests
                         !docs[0].State.Values.SequenceEqual(expected.Values) ||
                         !docs[0].State.Names.SequenceEqual(expected.Names))
                         throw new Exception("Startup must load the supplied MBP instead of the default document.");
-                    using (var menu = new MainWindow(true))
+                    using (var menu = new MainWindow(false))
                     {
                         menu.Show();
+                        CheckDocumentMenus(menu, false);
                         menu.OpenDocument(file);
+                        CheckDocumentMenus(menu, true);
                         var opened = menu.MdiChildren.OfType<DataWindow>().Single();
                         var actual = docs[0];
                         if (actual.Grid.RowCount != opened.Grid.RowCount || actual.Grid.ColumnCount != opened.Grid.ColumnCount)
@@ -41,6 +43,12 @@ class StartupFileTests
                             for (int col = 0; col < opened.Grid.ColumnCount; col++)
                                 if (Convert.ToString(actual.Grid[col, row].Value) != Convert.ToString(opened.Grid[col, row].Value))
                                     throw new Exception("Startup and File Open cells differ.");
+                        var created = menu.NewDocument(null);
+                        CheckDocumentMenus(menu, true);
+                        opened.Close();
+                        CheckDocumentMenus(menu, true);
+                        created.Close();
+                        CheckDocumentMenus(menu, false);
                     }
                 }
                 catch (Exception ex) { failure = ex; }
@@ -51,5 +59,17 @@ class StartupFileTests
         }
         Console.WriteLine(failure == null ? "PASS startup MBP matches File Open" : failure.Message);
         return failure == null ? 0 : 1;
+    }
+    static void CheckDocumentMenus(MainWindow main, bool expected)
+    {
+        string[] names = { "Edit", "Setup", "Functions", "Display", "Window" };
+        var menus = main.MainMenuStrip.Items.OfType<ToolStripMenuItem>()
+            .Where(item => names.Contains(item.Text.Replace("&", ""))).ToArray();
+        if (menus.Length != names.Length || menus.Any(item => item.Available != expected))
+            throw new Exception("Document menu visibility does not match the workspace.");
+        var toolbar = main.Controls.OfType<ToolStrip>().Single(item => item.GetType() == typeof(ToolStrip));
+        var function = toolbar.Items.OfType<ToolStripButton>().Single(item => Equals(item.Tag, 32844));
+        if (function.Enabled != expected)
+            throw new Exception("Register function button availability does not match the workspace.");
     }
 }

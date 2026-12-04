@@ -75,7 +75,7 @@ namespace ModbusGetFree
             state.Rows = new[] { 10, 20, 50, 100, 0 }[rowChoice];
             if (state.Rows != 0 && state.Rows != 10 && state.Rows != 20 && state.Rows != 50 && state.Rows != 100)
                 throw new IOException("Unsupported MBP row count.");
-            if (state.Unit < 1 || state.Unit > 247 || state.ScanRate < 0 || state.ScanRate > 3600000)
+            if (state.Unit < 0 || state.Unit > 247 || state.ScanRate < 0 || state.ScanRate > 3600000)
                 throw new IOException("Invalid MBP polling settings.");
             // Verified against 28 files saved by Modbus Poll 9.2.2.
             // MBP 16 is a continuation marker, never a standalone type.

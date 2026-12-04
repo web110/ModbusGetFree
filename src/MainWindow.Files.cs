@@ -70,7 +70,6 @@ namespace ModbusGetFree
                 }
 
                 workspacePath = target;
-                startupPlaceholder = null;
                 dirty = false;
                 Text = "ModbusGetFree — " + Path.GetFileName(target);
                 return true;
@@ -361,14 +360,7 @@ namespace ModbusGetFree
                 }
 
                 ValidateWorkspace(new Workspace { Connection = Settings, Documents = new List<DocumentState> { state } });
-                // 仅替换本次启动自动生成且未编辑的占位窗口。显式新建和已编辑窗口继续保留。
-                var placeholder = startupPlaceholder;
                 NewDocument(state).DocumentPath = file;
-                if (placeholder != null && !placeholder.IsDisposed && placeholder.DocumentPath == null)
-                {
-                    placeholder.State.Disabled = true;
-                    placeholder.Close();
-                }
                 if (imported) AddTraffic("MBP v" + state.MbpVersion + " opened: " + Path.GetFileName(file) +
                     ". Save preserves the original archive version. Additional source metadata is retained; some chart/color/font styling is not displayed.");
                 RememberFile(file);

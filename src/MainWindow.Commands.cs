@@ -14,12 +14,25 @@ namespace ModbusGetFree
     /// </summary>
     public partial class MainWindow
     {
+        readonly List<ToolStripMenuItem> documentMenus = new List<ToolStripMenuItem>();
+
         void BuildAppMenus()
         {
             menu.Items.Clear();
             foreach (var node in AppMenus.All())
             {
-                menu.Items.Add(BuildMenu(node));
+                var item = (ToolStripMenuItem)BuildMenu(node);
+                menu.Items.Add(item);
+                switch (node.Text)
+                {
+                    case "&Edit":
+                    case "&Setup":
+                    case "F&unctions":
+                    case "&Display":
+                    case "&Window":
+                        documentMenus.Add(item);
+                        break;
+                }
             }
 
             connectItem = commands[32772];
@@ -198,6 +211,10 @@ namespace ModbusGetFree
         void RefreshChecks()
         {
             bool doc = Active != null;
+            foreach (var item in documentMenus)
+            {
+                item.Available = doc;
+            }
             foreach (var pair in commands)
             {
                 int id = pair.Key;
@@ -226,7 +243,18 @@ namespace ModbusGetFree
                 32771,
                 32854,
                 32880,
+                32881,
+                32882,
+                32808,
+                32809,
                 32801,
+                32842,
+                32844,
+                32846,
+                32848,
+                32894,
+                32849,
+                32839,
                 32815,
                 32775,
                 32776,
@@ -391,7 +419,7 @@ namespace ModbusGetFree
 
                         break;
                     case 32854:
-                        if (doc != null && !InFlight)
+                        if (doc != null)
                         {
                             await doc.Execute(true);
                         }

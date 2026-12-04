@@ -47,12 +47,14 @@ class MbpSaveTests
             bool rejected = false;
             try { MbpFile.Save(preserved, unchanged, 7); } catch (IOException) { rejected = true; }
             Check(rejected && before.SequenceEqual(File.ReadAllBytes(preserved)), "unsupported setting leaves original intact");
-            var dynamicRows = MbpFile.Load(Path.Combine(fixtures, "signed16.mbp")); dynamicRows.Rows = 0;
+            var dynamicRows = MbpFile.Load(Path.Combine(fixtures, "signed16.mbp")); dynamicRows.Rows = 0; dynamicRows.Unit = 0;
             string dynamicFile = Path.Combine(args[1], "dynamic.mbp");
             foreach (int version in new[] { 7, 9, 12 })
             {
                 MbpFile.Save(dynamicFile, dynamicRows, version);
-                Check(MbpFile.Load(dynamicFile).Rows == 0, "fit-to-quantity row mode v" + version);
+                var reloaded = MbpFile.Load(dynamicFile);
+                Check(reloaded.Rows == 0, "fit-to-quantity row mode v" + version);
+                Check(reloaded.Unit == 0, "unit 0 survives MBP round trip v" + version);
             }
             string xmlPath = Path.Combine(args[1], "xml-metadata.mbp");
             var metadata = MbpFile.Load(Path.Combine(fixtures, "signed16.mbp")); MbpFile.Save(xmlPath, metadata, 12);

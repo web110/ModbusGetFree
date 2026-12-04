@@ -78,9 +78,9 @@ namespace ModbusGetFree
         {
             if (version != 7 && version != 9 && version != 12) throw new IOException("Unsupported MBP target version.");
             if ((s.Function != 3 && s.Function != 4) || s.Quantity < 1 || s.Quantity > 125 ||
-                s.Address < 0 || s.Address > 65536 - s.Quantity || s.Unit < 1 || s.Unit > 247 ||
+                s.Address < 0 || s.Address > 65536 - s.Quantity || s.Unit < 0 || s.Unit > 247 ||
                 s.ScanRate < 0 || s.ScanRate > 3600000 || s.Enron)
-                throw new IOException("MBP saving currently supports FC03/04, 1..125 registers, standard addressing and slave IDs 1..247.");
+                throw new IOException("MBP saving currently supports FC03/04, 1..125 registers, standard addressing and slave IDs 0..247.");
             if (s.Rows != 0 && s.Rows != 10 && s.Rows != 20 && s.Rows != 50 && s.Rows != 100)
                 throw new IOException("Unsupported MBP row count.");
             if (s.Names == null || s.Values == null || s.Names.Length < s.Quantity || s.Values.Length < s.Quantity)

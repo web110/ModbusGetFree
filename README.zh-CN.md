@@ -40,6 +40,13 @@
 
 应用程序内置“帮助主题”。本 README 是开发者文档，不会从应用程序的“帮助”菜单链接打开。
 
+## 工作区与串口读写
+
+- 普通启动进入空白工作区。新建或打开数据窗口后显示 Edit、Setup、Functions、Display 和 Window，关闭最后一个数据窗口后隐藏这些菜单。空白时仍可打开文件及设置连接。
+- 自动轮询期间可用 F8 打开读写定义。F6 单次读写等待当前通信结束后发送。英文界面的串口收发超时分别显示 `Transmit timeout.` 和 `Response timeout.`。
+- 串口 RTU 的 FC01–04 支持 Slave ID 0，客户端会等待设备回复。ID 0 写入按广播处理。MBP v7、v9、v12 可保存和打开含 ID 0 的读定义。
+- 对标行为和验证范围见 [Setup 与地址 0](docs/requirements/REQ-20261204-setup-menu-fixes.md) 和 [空白工作区](docs/requirements/REQ-20261204-empty-workspace-menus.md)。
+
 ## 资源文件
 
 原始 MBGF 四字母产品图标位于 `assets/branding`。`assets/icons/active` 中的工具栏 PNG 文件是可编辑的应用程序资源。本项目不包含提取的第三方图标、资源转储或比对文档。

@@ -132,40 +132,28 @@ namespace ModbusGetFree
             Rebuild();
         }
 
+        bool editingDefinition;
+        int definitionRevision;
+        bool manualReadWritePending;
+
         public void Define()
         {
-            if (Busy)
-            {
-                return;
-            }
-
-            Busy = true;
+            editingDefinition = true;
             try
             {
-                using (var d = new DefinitionDialog(State, () =>
+                using (var dialog = new DefinitionDialog(State, () =>
                 {
+                    definitionRevision++;
                     Rebuild();
                     host.MarkDirty();
-                }, async () =>
+                }, () => Execute(true), () => host.Bus.Connected))
                 {
-                    Busy = false;
-                    try
-                    {
-                        await Execute(true);
-                    }
-                    finally
-                    {
-                        Busy = true;
-                    }
-
-                }, () => host.Bus.Connected && !host.InFlight))
-                {
-                    d.ShowDialog(this);
+                    dialog.ShowDialog(this);
                 }
             }
             finally
             {
-                Busy = false;
+                editingDefinition = false;
                 NextPoll = DateTime.UtcNow;
             }
         }
@@ -333,13 +321,40 @@ namespace ModbusGetFree
 
         public async Task Execute(bool once)
         {
-            if (Busy || host.InFlight || host.PollingPaused || (!once && State.Disabled) || !host.Bus.Connected)
+            if (!once)
+            {
+                await ExecuteExchange(false);
+                return;
+            }
+
+            if (manualReadWritePending || !host.Bus.Connected)
+            {
+                return;
+            }
+
+            manualReadWritePending = true;
+            try
+            {
+                await host.RunManualOperation(() => ExecuteExchange(true));
+            }
+            finally
+            {
+                manualReadWritePending = false;
+            }
+        }
+
+        internal bool CanPoll { get { return !Busy && !editingDefinition && !State.Disabled; } }
+
+        async Task ExecuteExchange(bool once)
+        {
+            if (IsDisposed || Busy || host.InFlight || (!once && (host.PollingPaused || !CanPoll)) || !host.Bus.Connected)
             {
                 return;
             }
 
             Busy = true;
             host.InFlight = true;
+            int revision = definitionRevision;
             var watch = System.Diagnostics.Stopwatch.StartNew();
             aiLastAttemptUtc = DateTime.UtcNow;
             try
@@ -351,7 +366,9 @@ namespace ModbusGetFree
                      State.Quantity, write);
                 Tx++;
                 byte[] r = await host.Bus.Exchange(q, false, EnronActive);
-                if (State.Unit != 0)
+                if (IsDisposed || revision != definitionRevision) return;
+                bool broadcast = q[0] == 0 && fn > 4;
+                if (!broadcast)
                 {
                     ushort[] values = Modbus.Decode(r, q, EnronActive && fn <= 4 ? State.Quantity * 2 : State.Quantity);
                     if (fn <= 4)
@@ -361,7 +378,7 @@ namespace ModbusGetFree
                     }
                 }
 
-                lastMessage = State.Unit == 0 ? "Broadcast sent" : "Response OK";
+                lastMessage = broadcast ? "Broadcast sent" : "Response OK";
                 aiLastError = null;
                 if (csvLog != null)
                 {
@@ -397,6 +414,7 @@ namespace ModbusGetFree
             }
             catch (Exception ex)
             {
+                if (IsDisposed || revision != definitionRevision) return;
                 aiLastError = ex.Message;
                 Errors++;
                 lastMessage = "Error: " + ex.Message;

@@ -374,6 +374,8 @@ namespace ModbusGetFree
                     throw new IOException("Not connected.");
                 }
 
+                // Some serial devices answer read requests addressed to unit 0.
+                bool broadcast = request[0] == 0 && (request[1] < 1 || request[1] > 4);
                 return await Task.Run(() =>
                 {
                     double charMs = (1 + settings.DataBits + (settings.Parity == Parity.None
@@ -390,7 +392,7 @@ namespace ModbusGetFree
                     {
                         Thread.Sleep(15);
                         byte[] demo = Simulate(request, enron);
-                        if (request[0] == 0)
+                        if (broadcast)
                         {
                             Log("Broadcast sent (no response).");
                             return new byte[0];
@@ -409,7 +411,14 @@ namespace ModbusGetFree
                             Thread.Sleep(2);
                         }
 
-                        port.Write(request, 0, request.Length);
+                        try
+                        {
+                            port.Write(request, 0, request.Length);
+                        }
+                        catch (TimeoutException ex)
+                        {
+                            throw new TimeoutException("Transmit timeout.", ex);
+                        }
                         if (settings.RtsToggle)
                         {
                             var txWatch = System.Diagnostics.Stopwatch.StartNew();
@@ -427,7 +436,7 @@ namespace ModbusGetFree
                             port.RtsEnable = false;
                         }
 
-                        if (request[0] == 0)
+                        if (broadcast)
                         {
                             Thread.Sleep((int)Math.Ceiling(request.Length * charMs));
                             Log("Broadcast sent (no response).");
@@ -452,7 +461,7 @@ namespace ModbusGetFree
                             {
                                 value = port.ReadByte();
                             }
-                            catch (TimeoutException)
+                            catch (TimeoutException ex)
                             {
                                 if (raw && data.Count > 0)
                                 {
@@ -464,7 +473,7 @@ namespace ModbusGetFree
                                     Log("RX partial: " + Modbus.Hex(data.ToArray()));
                                 }
 
-                                throw;
+                                throw new TimeoutException("Response timeout.", ex);
                             }
 
                             data.Add((byte)value);

@@ -67,11 +67,6 @@ namespace ModbusGetFree
                 throw new ArgumentException("Invalid address / quantity. Maximum quantity: " + max);
             }
 
-            if (unit == 0 && fn <= 4)
-            {
-                throw new ArgumentException("Broadcast supports writes only.");
-            }
-
             var p = new List<byte>
             {
                 (byte)unit,

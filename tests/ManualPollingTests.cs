@@ -203,6 +203,37 @@ class ManualPollingTests
         Check(!host.PollingPaused && scheduler.Enabled, "Final queued request releases pause");
         await host.RunManualOperation(async () => await Task.Delay(30));
         Check(poll.State.Disabled && other.State.Disabled, "Originally disabled polling stays disabled");
+        other.Activate();
+        var commands = host.MainMenuStrip.Items.OfType<ToolStripMenuItem>()
+            .Single(item => item.Text == "&Setup").DropDownItems.OfType<ToolStripMenuItem>()
+            .ToDictionary(item => (int)item.Tag);
+        host.InFlight = true;
+        bool definitionOpened = false;
+        using (var closeDefinition = new System.Windows.Forms.Timer { Interval = 30 })
+        {
+            closeDefinition.Tick += (s, e) =>
+            {
+                var definition = Application.OpenForms.OfType<DefinitionDialog>().FirstOrDefault();
+                if (definition == null) return;
+                definitionOpened = true;
+                definition.Close();
+            };
+            closeDefinition.Start();
+            commands[32771].PerformClick();
+        }
+        Check(definitionOpened, "Setup definition opens during a transaction");
+
+        int txBeforeMenu = other.Tx;
+        commands[32854].PerformClick();
+        Check(host.PollingPaused && other.Tx == txBeforeMenu, "Setup Read/Write Once waits for the current transaction");
+        host.InFlight = false;
+        await Bounded(WaitForManualOperation(host));
+        Check(other.Tx == txBeforeMenu + 1, "Setup Read/Write Once sends exactly once");
+
         await host.Bus.Close();
+    }
+    static async Task WaitForManualOperation(MainWindow host)
+    {
+        while (host.PollingPaused) await Task.Delay(10);
     }
 }
