@@ -14,8 +14,8 @@ using System.Web.Script.Serialization;
 using System.Xml;
 using System.Xml.Serialization;
 
-[assembly: AssemblyVersion("1.12.0.0")]
-[assembly: AssemblyFileVersion("1.12.0.0")]
+[assembly: AssemblyVersion("1.13.0.0")]
+[assembly: AssemblyFileVersion("1.13.0.0")]
 namespace ModbusGetFree
 {
     public sealed class UpdateRelease
@@ -35,6 +35,7 @@ namespace ModbusGetFree
     public static class UpdateService
     {
         const long MaxBytes = 150 * 1024 * 1024;
+        const string PackageName = "ModbusGetFree-update.zip";
         // Test assemblies can redirect staging without changing the user's update cache.
         internal static string CacheRoot = null;
         public static Version ParseVersion(string text)
@@ -77,7 +78,7 @@ namespace ModbusGetFree
                 candidates.Add(new UpdateRelease { Version = tag, DownloadUrl = download, Size = size,
                     Digest = asset.TryGetValue("digest", out digest) ? Convert.ToString(digest) : "" });
                 // A deliberately named update archive takes precedence over full project archives.
-                if (name.Equals("ModbusGetFree-update.zip", StringComparison.OrdinalIgnoreCase)) return candidates.Last();
+                if (name.Equals(PackageName, StringComparison.OrdinalIgnoreCase)) return candidates.Last();
             }
             return candidates.Count == 1 ? candidates[0] : null;
         }
@@ -100,12 +101,79 @@ namespace ModbusGetFree
                     try { return ParseRelease(await client.DownloadStringTaskAsync(LatestUrl(repository)), repository, AppBrand.Version); }
                     catch (WebException ex)
                     {
-                        var response = ex.Response as HttpWebResponse;
-                        if (response != null && response.StatusCode == HttpStatusCode.NotFound) return null;
-                        throw;
+                        using (var response = ex.Response as HttpWebResponse)
+                        {
+                            if (response != null && response.StatusCode == HttpStatusCode.NotFound) return null;
+                            if (response == null || !IsRateLimited(response)) throw;
+                        }
                     }
                 }
+                return await CheckLatestDownloadAsync(repository, timeout.Token);
             }
+        }
+        static bool IsRateLimited(HttpWebResponse response)
+        {
+            return (int)response.StatusCode == 429 ||
+                (response.StatusCode == HttpStatusCode.Forbidden &&
+                    (response.Headers["X-RateLimit-Remaining"] == "0" ||
+                     !string.IsNullOrEmpty(response.Headers["Retry-After"])));
+        }
+        static async Task<UpdateRelease> CheckLatestDownloadAsync(string repository, CancellationToken token)
+        {
+            string releases = "https://github.com" + new Uri(repository).AbsolutePath.TrimEnd('/') + "/releases/";
+            UpdateRelease release;
+            try
+            {
+                using (var redirect = await HeadAsync(releases + "latest/download/" + PackageName, false, token))
+                {
+                    if (redirect.StatusCode != HttpStatusCode.Redirect) return null;
+                    release = ParseLatestDownload(redirect.Headers["Location"], releases, AppBrand.Version);
+                }
+                if (release == null) return null;
+                using (var asset = await HeadAsync(release.DownloadUrl, true, token))
+                {
+                    Uri location = asset.ResponseUri;
+                    if (asset.StatusCode != HttpStatusCode.OK || location.Scheme != Uri.UriSchemeHttps ||
+                        (location.Host != "github.com" && location.Host != "release-assets.githubusercontent.com" &&
+                         location.Host != "objects.githubusercontent.com") ||
+                        asset.ContentLength <= 0 || asset.ContentLength > MaxBytes)
+                        return null;
+                    release.Size = asset.ContentLength;
+                    return release;
+                }
+            }
+            catch (WebException ex)
+            {
+                using (var response = ex.Response as HttpWebResponse)
+                    if (response != null && response.StatusCode == HttpStatusCode.NotFound) return null;
+                throw;
+            }
+        }
+        internal static UpdateRelease ParseLatestDownload(string redirect, string releases, string currentVersion)
+        {
+            Uri download;
+            if (!Uri.TryCreate(new Uri(releases), redirect, out download) ||
+                !string.IsNullOrEmpty(download.Query) || !string.IsNullOrEmpty(download.Fragment)) return null;
+
+            string prefix = releases + "download/";
+            string suffix = "/" + PackageName;
+            string url = download.AbsoluteUri;
+            if (!url.StartsWith(prefix, StringComparison.Ordinal) || !url.EndsWith(suffix, StringComparison.Ordinal) ||
+                url.Length <= prefix.Length + suffix.Length) return null;
+            string tag = url.Substring(prefix.Length, url.Length - prefix.Length - suffix.Length);
+            var version = ParseVersion(tag);
+            if (version == null || version <= ParseVersion(currentVersion)) return null;
+            return new UpdateRelease { Version = tag, DownloadUrl = url };
+        }
+        static async Task<HttpWebResponse> HeadAsync(string url, bool followRedirects, CancellationToken token)
+        {
+            token.ThrowIfCancellationRequested();
+            var request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "HEAD";
+            request.UserAgent = "ModbusGetFree/" + AppBrand.Version;
+            request.AllowAutoRedirect = followRedirects;
+            using (token.Register(request.Abort))
+                return (HttpWebResponse)await request.GetResponseAsync();
         }
         public static string CacheDirectory(string target)
         {

@@ -26,3 +26,7 @@
 - 更新 `docs/releases/v<版本>.md`，记录本次改动及验证情况。运行 `make-update-package.ps1`，同步根目录程序、`Release/ModbusGetFree.exe`、便携版说明和 `Release/ModbusGetFree-update.zip`。
 - 交付前核对根目录、便携版、更新包中的程序版本和文件一致性。更新包不包含用户偏好和数据文件。
 - 在线发布时，GitHub 正式 Release 的标签、更新包和程序版本必须一致。仓库内 Release 更新与 GitHub 正式发布的步骤见 [UPDATES.md](UPDATES.md)。
+
+## 发布自动更新
+
+用户于 2026-12-04 确认：交付给旧版客户端的更新必须发布为 GitHub 正式 Release，并上传与版本标签一致的 `ModbusGetFree-update.zip`。推送 main 后，还需确认 GitHub 最新正式 Release、附件可下载，以及旧版开启更新后能在重启时发现该版本。没有完成实机验证时，应明确记录。

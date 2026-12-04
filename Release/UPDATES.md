@@ -14,7 +14,7 @@
 
 更新仅覆盖程序、图片/图标资源、README 和 LICENSE。串口设置、语言选择、用户 `.mpdoc` / `.mprtu` / `.mbp` 文件不会被升级包覆盖。程序目录必须可写；本功能不会请求管理员权限。替换失败时回滚已替换文件，并在更新缓存中保留错误记录。
 
-每次启动只检查一次 GitHub。连接失败或超时后，本次运行不重连、不重试，等下次启动再尝试，不影响串口通信。
+每次启动执行一次更新检查。GitHub API 返回限流时，同一次检查改查 GitHub 的最新正式版下载入口，且只接受名为 `ModbusGetFree-update.zip` 的附件。两个入口共用 15 秒检查时限。其他连接失败或超时在下次启动时再检查，串口通信可继续使用。
 
 ## 版本与 Release 交付
 
@@ -40,4 +40,8 @@ The About checkbox is off by default and persists its value. When enabled, start
 
 Turning the checkbox off disables both startup checks and applying staged updates. Runtime assets and documentation may be replaced; preferences and user documents are preserved. Network/check failures do not block serial use. A writable installation directory is required; no elevation is requested. For publishing, keep the display and assembly versions aligned, run `make-update-package.ps1`, publish a stable tag such as `v1.11`, and attach `ModbusGetFree-update.zip` to that release.
 
-GitHub is checked only once per launch. If the connection fails or times out, there is no reconnection or retry during the current session; the next attempt is on the next launch. Serial communication is unaffected.
+The app performs one update check per launch. If GitHub's API rate-limits the request, the check uses GitHub's latest stable release download URL for the exact `ModbusGetFree-update.zip` filename. Both endpoints share a 15-second timeout. Other connection or timeout failures wait until the next launch. Serial communication can continue during the check.
+
+## 自动更新发布验收
+
+每次对外提供自动更新时，先确认发版提交已推送，再创建匹配版本的 GitHub 正式 Release 并上传 `ModbusGetFree-update.zip`。发布后检查最新正式 Release 指向该版本，下载安装包并核对 SHA-256，再用已开启自动更新的旧版重启验证提示。单独推送 main 不会触发自动更新。

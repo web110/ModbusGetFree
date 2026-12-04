@@ -29,6 +29,7 @@ class UpdateTests
   Check(UpdateService.ParseRelease(Json(nextTag,Asset("ModbusGetFree-update.zip","https://github.com/other/repo/releases/download/v1/a.zip")),repo,"1.10")==null,"other repository asset rejected");
   Check(UpdateService.ParseRelease(Json(nextTag,""),repo,"1.10")==null,"no asset ignored");
   Check(UpdateService.ParseRelease(Json(nextTag,Asset("ModbusGetFree-a.zip",url)+","+Asset("ModbusGetFree-b.zip",url)),repo,"1.10")==null,"ambiguous assets ignored");
+  CheckLatestDownloadRedirect(repo, url);
   Check(!new Preferences().AllowUpdates,"fresh install default off");
   var prefs=new Preferences{AllowUpdates=true};using(var ms=new MemoryStream()){new XmlSerializer(typeof(Preferences)).Serialize(ms,prefs);ms.Position=0;Check(((Preferences)new XmlSerializer(typeof(Preferences)).Deserialize(ms)).AllowUpdates,"switch persisted");}
   foreach(string code in Language.Codes){Language.Code=code;using(var prompt=new UpdatePrompt(nextTag)){prompt.Show(host);Application.DoEvents();Check(prompt.Controls.Find("Upgrade now",true).Length==1,"immediate button "+code);Check(prompt.Controls.Find("Upgrade in background",true).Length==1,"background button "+code);Check(prompt.Controls.Find("Skip this time",true).Length==1,"skip button "+code);if(code!="en")Check(Language.Text("Upgrade now")!="Upgrade now","update translation "+code);prompt.Close();}}
@@ -55,6 +56,27 @@ class UpdateTests
   string libraryZip=Path.Combine(root,"renamed-library.zip");var bytes=File.ReadAllBytes(payload);int pe=BitConverter.ToInt32(bytes,0x3C);bytes[pe+23]|=0x20;using(var z=ZipFile.Open(libraryZip,ZipArchiveMode.Create)){using(var stream=z.CreateEntry("ModbusGetFree.exe").Open())stream.Write(bytes,0,bytes.Length);}Reject(()=>UpdateService.Prepare(libraryZip,target,nextTag,Stage(target)),"DLL renamed to executable rejected");
   var cancellation=new CancellationTokenSource();cancellation.Cancel();bool cancelled=false;try{await UpdateService.DownloadAsync(release,target,cancellation.Token);}catch{cancelled=true;}Check(cancelled,"download cancellation");
   release.Digest="sha256:bad";bool mismatch=false;try{await UpdateService.DownloadAsync(release,target,CancellationToken.None);}catch(InvalidDataException){mismatch=true;}Check(mismatch,"download digest mismatch rejected");
+ }
+
+ static void CheckLatestDownloadRedirect(string repo, string url)
+ {
+     var parse = typeof(UpdateService).GetMethod("ParseLatestDownload", BindingFlags.Static | BindingFlags.NonPublic);
+     string releases = repo + "/releases/";
+     Func<string, UpdateRelease> parseRedirect = target =>
+         (UpdateRelease)parse.Invoke(null, new object[] { target, releases, AppBrand.Version });
+
+     var release = parseRedirect(url);
+     Check(release != null && release.Version == nextTag && release.DownloadUrl == url, "GitHub fallback pins official asset version");
+     Check(parseRedirect(new Uri(url).AbsolutePath).DownloadUrl == url, "GitHub fallback accepts relative redirect");
+     foreach (string target in new[]
+     {
+         url.Replace("https://", "http://"), url.Replace("github.com", "example.com"),
+         url.Replace("/web110/", "/other/"), url.Replace(nextTag, "v" + AppBrand.Version),
+         url.Replace(nextTag, nextTag + "-beta"), url.Replace(nextTag, nextTag + "/nested"),
+         url.Replace("ModbusGetFree-update.zip", "ModbusGetFree.zip"), url + "?redirect=1", url + "#fragment",
+         releases + "latest/download/ModbusGetFree-update.zip", null
+     })
+         Check(parseRedirect(target) == null, "GitHub fallback rejects invalid redirect " + target);
  }
 }
 

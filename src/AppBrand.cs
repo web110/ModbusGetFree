@@ -7,7 +7,7 @@ namespace ModbusGetFree
 {
     public static class AppBrand
     {
-        public const string Version = "1.12";
+        public const string Version = "1.13";
         public static Icon LoadIcon()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets", "branding", "app.ico");
