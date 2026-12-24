@@ -22,3 +22,4 @@
 完整运行 check-project.ps1 -Base <基线> -RunTests 时，test.ps1 在 RTU 报告已生成后持续等待，已中止。单独测试结果不代表整条 CI 流程通过。
 
 2026-12-24 续办：用户授权提交并推送 GitHub。原沙箱写入及网络限制在本地会话未复现。已从 0ec64e3 快进至 596a1006ca9416d4386e24488ba792eee0d47d08，远端已含 v1.14，另有个人偏好、旧审查报告及换行差异，均排除。仅提交协作约定、检查工具、工作流和本记录。pwsh -File ./verify-release.ps1 -Tag v1.14 通过，ZIP SHA-256 为 32A7D65B18768C0E276E1ADF72744F579FB0E6631AF8A6B0FF67842B6409A775。完整 CI 及用户验收待验证。
+git diff --cached --check 和 pwsh -File ./check-project.ps1 通过（6 个文件、1 项需求）。git push origin main 成功，git fetch origin main 后 git rev-parse HEAD origin/main 与 git ls-remote origin refs/heads/main 均为 75389e88d11e7be122f05f6dc4669ae0afa4ed33。推送后仅剩两处偏好文件和旧报告，本条为本地补记。未发布正式 Release。
