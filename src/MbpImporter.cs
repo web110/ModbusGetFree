@@ -35,7 +35,7 @@ namespace ModbusGetFree
             state.Quantity = reader.ReadInt32();
             reader.ReadInt32();
             if ((state.Function != 3 && state.Function != 4) || state.Quantity < 1 || state.Quantity > 125 ||
-                state.Address < 0 || state.Address + state.Quantity > 65536)
+                state.Address < 0 || state.Address > 65536 - state.Quantity)
                 throw new IOException("This MBP importer supports FC03/04 register documents (1..125 registers).");
             var formats = new int[125];
             for (int i = 0; i < formats.Length; i++) formats[i] = reader.ReadInt32();
@@ -90,10 +90,17 @@ namespace ModbusGetFree
                     throw new IOException("Unsupported MBP display format " + code + " at address " + (state.Address + i) + ".");
                 int format = types[code];
                 int width = ValueCodec.Width(format);
-                if (i + width > state.Quantity)
+                if (i + width > formats.Length)
                     throw new IOException("Incomplete MBP multi-register group at address " + (state.Address + i) + ".");
                 for (int k = 1; k < width; k++)
                     if (formats[i + k] != 16) throw new IOException("Invalid MBP multi-register group.");
+                // The fixed format table can extend beyond the actual polling range.
+                if (i + width > state.Quantity)
+                {
+                    for (; i < state.Quantity; i++)
+                        state.Definitions.Add(new RegisterDefinition { Address = state.Address + i, Format = 2, Order = 0 });
+                    break;
+                }
                 state.Definitions.Add(new RegisterDefinition { Address = state.Address + i, Format = format, Order = orders[code] });
                 i += width;
             }

@@ -40,6 +40,15 @@ class MbpImportTests
             string tmp=Path.Combine(args[1],"malformed.mbp");
             byte[] data=File.ReadAllBytes(Path.Combine(fixtures,"signed16.mbp"));
             Array.Copy(BitConverter.GetBytes(5),0,data,24+9*4,4); File.WriteAllBytes(tmp,data); Reject(tmp);
+            Array.Copy(BitConverter.GetBytes(16),0,data,24+10*4,4); File.WriteAllBytes(tmp,data);
+            var tail = MbpFile.Load(tmp);
+            Check(tail.Quantity == 10 && tail.Definitions.Last().Format == 2, "Partial float as raw word");
+            Array.Copy(BitConverter.GetBytes(7),0,data,24+7*4,4);
+            for(int i=8;i<=9;i++) Array.Copy(BitConverter.GetBytes(16),0,data,24+i*4,4);
+            File.WriteAllBytes(tmp,data); tail = MbpFile.Load(tmp);
+            Check(tail.Definitions.Count == 10 && tail.Definitions.Skip(7).All(x=>x.Format==2), "Partial double as raw words");
+            Array.Copy(BitConverter.GetBytes(0),0,data,24+7*4,4);
+            Array.Copy(BitConverter.GetBytes(0),0,data,24+8*4,4);
             Array.Copy(BitConverter.GetBytes(16),0,data,24+9*4,4); File.WriteAllBytes(tmp,data); Reject(tmp);
             Array.Copy(BitConverter.GetBytes(999),0,data,24+9*4,4); File.WriteAllBytes(tmp,data); Reject(tmp);
             File.WriteAllBytes(tmp,data.Take(100).ToArray()); Reject(tmp);
