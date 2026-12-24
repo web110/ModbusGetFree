@@ -26,8 +26,11 @@ try {
     if ($incoming -match '(^|/)preferences\.xml$|^tests/run/|_Codex_.*\.txt$') { throw 'Personal or generated files in change set' }
     $reqs = @($paths | Where-Object { $_ -match '^docs/requirements/[^/]+\.md$' -and
         $_ -notmatch '/(README|PLAN-.*)\.md$' -and (Test-Path -LiteralPath $_) })
-    $software = $paths -match '^(src/|assets/|(?:Release/)?RTUDesk\.exe$)'
-    if (($software -or ($paths -match '^(tests/|[^/]+\.ps1$|\.github/workflows/)')) -and !$reqs.Count) {
+    # README screenshots ship with the documentation and do not change the executable.
+    $guideImage = '^(?:Release/)?assets/screenshots/main-window-(?:de|en|es|fr|ja|ko|pl|pt|ru|zh-CN)\.png$'
+    $screenshots = $paths -match $guideImage
+    $software = ($paths -notmatch $guideImage) -match '^(src/|assets/|(?:Release/)?RTUDesk\.exe$)'
+    if (($software -or $screenshots -or ($paths -match '^(tests/|[^/]+\.ps1$|\.github/workflows/)')) -and !$reqs.Count) {
         throw 'Missing changed requirement'
     }
     $fields = @(Get-Content docs/requirements/README.md -Encoding UTF8 | Where-Object { $_ -match '^- .+?：' })
@@ -54,6 +57,8 @@ try {
         $current = Get-Content src/AppBrand.cs -Raw -Encoding UTF8
         if ($current -notmatch 'const string Version\s*=\s*"(\d+\.\d+)"' -or [version]$Matches[1] -le $old) { throw 'Version must increase' }
         if ($paths -notcontains "docs/releases/v$($Matches[1]).md") { throw 'Release notes must change' }
+    }
+    if ($software -or $screenshots) {
         & ./verify-release.ps1 -RepositoryOnly:([bool]$Base)
     }
     if ($RunTests) {

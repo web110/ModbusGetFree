@@ -20,6 +20,12 @@ $files += @(Get-ChildItem $root -Filter 'README*.md' -File | ForEach-Object Name
 foreach ($file in $files) {
     if ((Get-FileHash "$root/$file").Hash -ne (Get-FileHash "$root/Release/$file").Hash) { throw "Portable mismatch: $file" }
 }
+foreach ($language in 'de','en','es','fr','ja','ko','pl','pt','ru','zh-CN') {
+    $image = "assets/screenshots/main-window-$language.png"
+    if ((Get-FileHash "$root/$image").Hash -ne (Get-FileHash "$root/Release/$image").Hash) {
+        throw "Portable screenshot mismatch: $image"
+    }
+}
 Write-Output "Portable v$v SHA256 $hash"
 if ($RepositoryOnly) { return }
 Add-Type -AssemblyName System.IO.Compression.FileSystem

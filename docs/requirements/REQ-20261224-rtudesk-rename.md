@@ -14,8 +14,8 @@
 - 用户确认记录：2026-12-24 用户确认统一名称和本地 origin，最终明确取消向下兼容
 - 实现方案及涉及模块：main 98ea0e6d18d2f7d263f23b0c446f51abc83bdb89，保留已有 1.15 至 1.17 更名、图标、源码、测试、文档和个人配置及报告。更新 AppBrand、UpdateService、脚本和文档至 1.18。
 - 验证计划：运行常规、界面、更新、打包及临时索引检查，检查句柄、路径、配置哈希和 origin
-- 需求变更记录（日期、原因、影响、确认结果）：2026-12-24 用户修正，撤销先前双包方案及地址迁移，历史记录仅供追溯。后续用户授权核验后提交、推送 origin/main 并正式发布 v1.18。
+- 需求变更记录（日期、原因、影响、确认结果）：2026-12-24 用户修正，撤销先前双包方案及地址迁移，历史记录仅供追溯。用户指出说明截图仍为旧名称。使用 1.18 实际未连接窗口重新截取十种语言，加入便携版和 ZIP。仅这十张说明截图按文档处理，仍要求需求记录及包校验，不改变程序版本。后续用户授权核验后提交、推送 origin/main 并正式发布 v1.18。
 - 最终修改内容：发布前停止跟踪个人偏好，保留本地副本，检查脚本只允许从索引删除个人文件，示例改用通用路径。1.18 已删除兼容构建、旧地址映射、非标准附件候选和旧版交付包，更新脚本、测试、说明及发布检查。单包校验名称、仓库、标签及下载路径。默认与本地 origin 均指向 web110/RTUDesk，main 跟踪 origin/main。历史记录及个人文件未清理。
-- 验证结果与证据：./test.ps1、./test-ui-regression.ps1、./test-updates.ps1 退出 0，分别为 18 组、11 组、100 项，见 tests/run/publish118/clean/tests/run/ 下 20261224-135448、20261224-135517、updates-20261224-135532。./make-update-package.ps1、./verify-release.ps1 -Tag v1.18 通过，根目录、便携版及 ZIP 内程序 SHA256 50D98172A9585D70B63A512BACA78566DDDB823FA127D912DAD757BAF2E5EABD，ZIP SHA256 AD923508416B76A40E9C5E6D91C128406EF6ACFCDB8B01D66276E20FE36E112C。两份 preferences.xml 与 tests/run/rename117/settings.txt 基线哈希相同。tests/run/path118/RTUDesk 独立构建、打包和校验通过。首次远端检查发现 UPDATES.md 混合换行导致干净检出后便携版不一致，统一两份说明的 Git 换行并同步 ZIP，程序不变。发布前在实际暂存区运行 ./check-project.ps1，通过。
+- 验证结果与证据：./test.ps1、./test-ui-regression.ps1、./test-updates.ps1 退出 0，分别为 18 组、11 组、100 项，见 tests/run/publish118/clean/tests/run/ 下 20261224-135448、20261224-135517、updates-20261224-135532。./make-update-package.ps1、./verify-release.ps1 -Tag v1.18 通过，根目录、便携版及 ZIP 内程序 SHA256 50D98172A9585D70B63A512BACA78566DDDB823FA127D912DAD757BAF2E5EABD，ZIP SHA256 3429A9BEF52842A5F752A5E78546CC6555D87512D8CA84C4D02A7AA6A4D53998。两份 preferences.xml 与 tests/run/rename117/settings.txt 基线哈希相同。tests/run/path118/RTUDesk 独立构建、打包和校验通过。首次远端检查发现 UPDATES.md 混合换行导致干净检出后便携版不一致，统一两份说明的 Git 换行并同步 ZIP，程序不变。发布前在实际暂存区运行 ./check-project.ps1，通过。
 - 未验证事项及已知限制：已在改名后的 RTUDesk 目录核对 Git 和构建。未进行物理串口、真实设备或已安装客户端重启升级测试。
 - 交付位置：RTUDesk.exe、Release/RTUDesk.exe、Release/RTUDesk-update.zip
