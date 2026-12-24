@@ -1,4 +1,4 @@
-﻿namespace ModbusGetFree
+﻿namespace RTUDesk
 {
     /// <summary>
     /// 声明式菜单节点模型：文本、命令标识及可选子菜单。

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using ModbusGetFree;
+using RTUDesk;
 
 class AiDemo
 {
@@ -37,7 +37,7 @@ class AiDemo
                     Names = new[] { Language.Text("pH channel A"), Language.Text("pH channel B") } });
                 await temperature.Execute(true); await ph.Execute(true);
                 host.LayoutMdi(MdiLayout.TileVertical);
-                host.Text = "ModbusGetFree — " + Language.Text("Data Port") + " — " + Language.Text("Demo mode - simulated data, not measurements");
+                host.Text = "RTUDesk — " + Language.Text("Data Port") + " — " + Language.Text("Demo mode - simulated data, not measurements");
                 try {
                     host.StartAiInterface(18765);
                     var server = (AiReadServer)typeof(MainWindow).GetField("aiServer", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(host);

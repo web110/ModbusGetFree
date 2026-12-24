@@ -1,5 +1,5 @@
 ﻿using System.Drawing;
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>在本机兼容文件 Font 对话框核对：Microsoft YaHei UI，常规，小五（9 pt）。</summary>
     public static class UiFonts

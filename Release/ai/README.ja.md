@@ -1,4 +1,4 @@
-# ModbusGetFree — データポート
+# RTUDesk — データポート
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@
 
 ## 本番アプリ
 
-`ModbusGetFree.exe` で通常どおり接続・収集し、**ヘルプ > データポート** で有効にします。既定は無効です。有効化のたびに新しいトークンを生成し、停止すると無効になります。`http://127.0.0.1:18765` のローカルのみで待ち受け、管理者権限やファイアウォールの開放は不要です。ポート使用中は起動失敗を表示します。ダイアログからページを開くと実アプリのスナップショットを確認できます。トークンはURLフラグメントで渡され直ちに削除され、ディスクやブラウザーのローカルストレージには保存されません。外部スクリプトはありません。
+`RTUDesk.exe` で通常どおり接続・収集し、**ヘルプ > データポート** で有効にします。既定は無効です。有効化のたびに新しいトークンを生成し、停止すると無効になります。`http://127.0.0.1:18765` のローカルのみで待ち受け、管理者権限やファイアウォールの開放は不要です。ポート使用中は起動失敗を表示します。ダイアログからページを開くと実アプリのスナップショットを確認できます。トークンはURLフラグメントで渡され直ちに削除され、ディスクやブラウザーのローカルストレージには保存されません。外部スクリプトはありません。
 
 ## MCPクライアント
 
@@ -19,10 +19,10 @@ Python 3.9以上が必要で、追加パッケージは不要です。ローカ�
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

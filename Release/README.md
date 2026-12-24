@@ -1,4 +1,4 @@
-﻿# ModbusGetFree
+﻿# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,13 +8,13 @@ Design by Jim NI. Copyright © 2026 Jim NI. Licensed under the [MIT License](LIC
 
 ## Download and use
 
-**For normal use, download only the contents of the [Release folder](Release/); the source code and tests are not needed.** The easiest option is to download `ModbusGetFree-update.zip` from the [latest GitHub Release](https://github.com/web110/ModbusGetFree/releases/latest), extract it completely, and run `ModbusGetFree.exe`. Keep the `assets` folder beside the executable. Windows .NET Framework 4.5 or later is required.
+**For normal use, download only the contents of the [Release folder](Release/); the source code and tests are not needed.** The easiest option is to download `RTUDesk-update.zip` from the [latest GitHub Release](https://github.com/web110/RTUDesk/releases/latest), extract it completely, and run `RTUDesk.exe`. Keep the `assets` folder beside the executable. Windows .NET Framework 4.5 or later is required.
 
-The software supports **automatic upgrades**. Enable the switch in **Help → About ModbusGetFree** to check at startup and choose an immediate upgrade, a background download for the next launch, or skipping this time. A failed GitHub connection is not retried until the next launch.
+The software supports **automatic upgrades**. Enable the switch in **Help → About RTUDesk** to check at startup and choose an immediate upgrade, a background download for the next launch, or skipping this time. A failed GitHub connection is not retried until the next launch.
 
 ## Main window
 
-![ModbusGetFree main window in English](assets/screenshots/main-window-en.png)
+![RTUDesk main window in English](assets/screenshots/main-window-en.png)
 
 The screenshot shows the English interface before connecting. Switch languages under **Language**.
 
@@ -24,7 +24,7 @@ Default: **English**. Choose **Language** to switch among English, Simplified Ch
 
 ## Run and build
 
-Run `ModbusGetFree.exe`. Build with `./build.ps1` in PowerShell using the Windows .NET Framework compiler. No additional runtime packages are required. Open this folder in VS Code to edit the readable C# files under `src`.
+Run `RTUDesk.exe`. Build with `./build.ps1` in PowerShell using the Windows .NET Framework compiler. No additional runtime packages are required. Open this folder in VS Code to edit the readable C# files under `src`.
 
 ## Features
 
@@ -36,7 +36,7 @@ Run `ModbusGetFree.exe`. Build with `./build.ps1` in PowerShell using the Window
 - FC22: AND/OR masks with 32 individual bit controls.
 - FC23: separate read/write ranges, typed write editing and separate read results.
 - Independent display formats, scaling, fonts, colors, charting, traffic capture and a raw Test Center.
-- Save data windows as `.mpdoc` or `.mbp`, and workspaces as `.mprtu`. MBP Save retains the source archive version; Save As offers v7, v9 and v12 XML. MBP currently supports FC03/04, 1–125 registers and all 28 verified display-format/byte-order combinations. Unsupported settings are rejected or explicitly reported. See [v1.11 release notes](https://github.com/web110/ModbusGetFree/releases/tag/v1.11).
+- Save data windows as `.mpdoc` or `.mbp`, and workspaces as `.mprtu`. MBP Save retains the source archive version; Save As offers v7, v9 and v12 XML. MBP currently supports FC03/04, 1–125 registers and all 28 verified display-format/byte-order combinations. Unsupported settings are rejected or explicitly reported. See [v1.11 release notes](https://github.com/web110/RTUDesk/releases/tag/v1.11).
 
 Help Topics is built into the application. This README is developer documentation and is not linked from Help.
 
@@ -60,7 +60,7 @@ The About dialog reads `github-repository.txt` for the project URL. Once the rep
 
 ## Automatic updates
 
-In **Help → About ModbusGetFree**, enable **Allow updates: check GitHub at startup** (off by default). A new stable release offers **Upgrade now**, **Upgrade in background** (download now, apply on next launch; session-only choice), or **Skip this time**. See [update and release instructions](UPDATES.md).
+In **Help → About RTUDesk**, enable **Allow updates: check GitHub at startup** (off by default). A new stable release offers **Upgrade now**, **Upgrade in background** (download now, apply on next launch; session-only choice), or **Skip this time**. See [update and release instructions](UPDATES.md).
 
 GitHub is checked only once per launch. If the connection fails or times out, there is no reconnection or retry during the current session; the next attempt is on the next launch. Serial communication is unaffected.
 

@@ -1,7 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-<title>ModbusGetFree MBGF monogram</title>
-<rect width="256" height="256" fill="#112641"/>
-<path d="M31 128H225M128 31V225" stroke="#1dd3b0" stroke-width="4"/>
-<g text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, sans-serif" font-weight="700" font-size="82">
-<text x="64" y="64" fill="#1dd3b0">M</text><text x="192" y="64" fill="white">B</text>
-<text x="64" y="192" fill="white">G</text><text x="192" y="192" fill="#1dd3b0">F</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>RTUDesk Modbus waveform and bus</title>
+  <defs>
+    <linearGradient id="navy" x2="0%" y2="100%">
+      <stop stop-color="#0e2662"/>
+      <stop offset="1" stop-color="#020e30"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="61.44" fill="url(#navy)"/>
+  <path d="M128 97V172M64 172V146.5H192V172" fill="none" stroke="#00ebf7" stroke-width="7"/>
+  <g fill="#00ebf7">
+    <rect x="46" y="172" width="36" height="36" rx="8.64"/>
+    <rect x="110" y="172" width="36" height="36" rx="8.64"/>
+    <rect x="174" y="172" width="36" height="36" rx="8.64"/>
+  </g>
+  <path d="M41 109.5H69.5V51.5H105.5V97H150.5V51.5H186.5V109.5H215" fill="none" stroke="#52f9ac" stroke-width="11"/>
+  <g fill="#52f9ac"><circle cx="41" cy="109.5" r="12.3"/><circle cx="215" cy="109.5" r="12.3"/></g>
+</svg>

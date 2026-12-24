@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public partial class MainWindow
     {

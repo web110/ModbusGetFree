@@ -1,4 +1,4 @@
-# ModbusGetFree — Porta de dados
+# RTUDesk — Porta de dados
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ O iniciador usa o idioma de exibição do sistema por padrão. Escolha explicita
 
 ## Aplicação real
 
-Inicie `ModbusGetFree.exe`, conecte e adquira normalmente. Abra **Ajuda > Porta de dados** e ative a interface. Desativada por padrão, gera um token novo a cada ativação, invalidado ao parar. Escuta apenas nesta máquina em `http://127.0.0.1:18765`, sem administrador nem abertura do firewall. Porta ocupada causa falha informada. Abra a página pelo diálogo para verificar o instantâneo real. O token chega no fragmento URL e é removido imediatamente; não é salvo em disco ou armazenamento local do navegador. Não há scripts de terceiros.
+Inicie `RTUDesk.exe`, conecte e adquira normalmente. Abra **Ajuda > Porta de dados** e ative a interface. Desativada por padrão, gera um token novo a cada ativação, invalidado ao parar. Escuta apenas nesta máquina em `http://127.0.0.1:18765`, sem administrador nem abertura do firewall. Porta ocupada causa falha informada. Abra a página pelo diálogo para verificar o instantâneo real. O token chega no fragmento URL e é removido imediatamente; não é salvo em disco ou armazenamento local do navegador. Não há scripts de terceiros.
 
 ## Cliente MCP
 
@@ -19,10 +19,10 @@ Requer Python 3.9+, sem pacotes adicionais. Adicione a configuração completa a
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

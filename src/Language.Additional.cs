@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public static partial class Language
     {
@@ -25,7 +25,7 @@ namespace ModbusGetFree
         {
             get
             {
-                return "ModbusGetFree\r\n\r\n" + string.Join("\r\n\r\n", new[] {
+                return "RTUDesk\r\n\r\n" + string.Join("\r\n\r\n", new[] {
                     Text("Select a serial port, baud rate, parity and stop bits. Demo uses a simulated RTU slave."),
                     Text("F8: slave ID, function, address, quantity and scan rate. Addresses start at zero. F5 connects; F4 disconnects; F6 reads/writes once."),
                     Text("Right-click a value to set format, byte order, font, colors or scaling."),
@@ -185,7 +185,7 @@ Tile|Mosaico|Mosaïque|Рядом|Mosaico|Sąsiadująco|並べて表示|Nebenein
 Arrange Icons|Organizar iconos|Réorganiser les icônes|Упорядочить значки|Organizar ícones|Rozmieść ikony|アイコンの整列|Symbole anordnen|아이콘 정렬
 Help|Ayuda|Aide|Справка|Ajuda|Pomoc|ヘルプ|Hilfe|도움말
 Help Topics|Temas de ayuda|Rubriques d’aide|Разделы справки|Tópicos de ajuda|Tematy pomocy|ヘルプトピック|Hilfethemen|도움말 항목
-About ModbusGetFree|Acerca de ModbusGetFree|À propos de ModbusGetFree|О ModbusGetFree|Sobre o ModbusGetFree|O ModbusGetFree|ModbusGetFree について|Über ModbusGetFree|ModbusGetFree 정보
+About RTUDesk|Acerca de RTUDesk|À propos de RTUDesk|О RTUDesk|Sobre o RTUDesk|O RTUDesk|RTUDesk について|Über RTUDesk|RTUDesk 정보
 OK|Aceptar|OK|ОК|OK|OK|OK|OK|확인
 Cancel|Cancelar|Annuler|Отмена|Cancelar|Anuluj|キャンセル|Abbrechen|취소
 Apply|Aplicar|Appliquer|Применить|Aplicar|Zastosuj|適用|Übernehmen|적용

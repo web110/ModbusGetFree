@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// classic 风格读写定义窗口：编辑参数、应用配置、单次通信以及请求预览。

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Xml;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>Versioned Modbus Poll documents. Unknown metadata stays attached to its source archive.</summary>
     public static class MbpFile

@@ -1,0 +1,21 @@
+# REQ-20261224-rtudesk-icon
+
+- 编号及名称：REQ-20261224-rtudesk-icon
+- 提出日期：2026-12-24
+- 状态：待验收
+- 背景与目标：采用用户选定的 B1+B3 融合版
+- 使用场景：Windows 标题栏、任务栏及资源管理器
+- 功能范围：应用图标及本地构建包
+- 不包含的内容：不改文档图标、通信、程序文件名，不提交推送发布
+- 输入、输出与界面行为：深蓝圆角底，绿色 M 方波连接青色三节点
+- 兼容性和异常处理要求：沿用 ICO 及 EXE 回退机制，不涉及 Modbus Poll 数据兼容
+- 验收标准（可观察、可验证）：小尺寸波形和三节点可辨，EXE 图标与资源一致，回归和包校验通过
+- 待确认问题与暂定假设：无
+- 用户确认记录：2026-12-24 用户确认融合版，要求替换、编译和验证
+- 实现方案及涉及模块：基线 main 98ea0e6d18d2f7d263f23b0c446f51abc83bdb89，保留未提交的 1.15 更名源码、测试、文档和程序、两份偏好及旧报告。更新 assets/branding/GenerateIcon.cs、SVG、PNG、ICO，小规格像素对齐，AppBrand 和 UpdateService 升至 1.16
+- 验证计划：提取编译资源检查并运行常规、UI、更新及打包验证
+- 需求变更记录（日期、原因、影响、确认结果）：2026-12-24 用户选定新图标，取代更名阶段保留旧图标的安排
+- 最终修改内容：完成上述方案，按确认图几何重绘，去除预览背景和阴影，16/20/24 px 单独调整间距，11 档嵌入 EXE。已本地打包，未提交推送发布。
+- 验证结果与证据：./tests/run/rtudesk-icon/build-icon.ps1 编译生成器并输出图标。./test.ps1、./test-ui-regression.ps1、./test-updates.ps1 均退出 0（18 组、11 组、95 项），本地 tests/run/20261224-133117、20261224-133151、updates-20261224-133210。./make-update-package.ps1、./verify-release.ps1 -Tag v1.16 通过，三份 EXE 1.16.0.0 SHA256 EDB5F106BE0D31D7015F186996E529192BDA79124D086B415D6ECF1D19D44A38，便携 ICO 一致，ZIP 无偏好。python tests/run/rtudesk-icon/verify.py 逐档比较 EXE 与 ICO 字节一致，同目录 native.ps1 原生提取全部尺寸正确、四角取样左上透明，preview.ps1 生成 Preview.png 目视检查。
+- 未验证事项及已知限制：PowerShell 的 System.Drawing.Icon 请求 256 时选中 128，Windows 原生从 EXE 正确提取 256。未逐 DPI 检查桌面缓存、未实机串口或在线升级。
+- 交付位置：ModbusGetFree.exe、Release/ModbusGetFree.exe 和 Release/ModbusGetFree-update.zip

@@ -2,7 +2,7 @@
 using System.IO;
 using System.Text;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 兼容文件 MFC 二进制 .mbp 的只读导入器。已核对 7000/9000 布局；未知格式拒绝猜测。

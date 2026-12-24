@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 主窗口控件、生命周期、连接状态及多窗口轮询调度。其余职责放在同名 partial 文件中。
@@ -88,7 +88,7 @@ namespace ModbusGetFree
         public MainWindow(bool empty, string[] startupFiles)
         {
             Icon = AppBrand.LoadIcon();
-            Text = "ModbusGetFree";
+            Text = "RTUDesk";
             IsMdiContainer = true;
             Size = new Size(1250, 850);
             MinimumSize = new Size(900, 620);
@@ -187,7 +187,7 @@ namespace ModbusGetFree
         public void MarkDirty()
         {
             dirty = true;
-            Text = "ModbusGetFree — " + (workspacePath == null ? "Untitled" : Path.GetFileName(workspacePath)) + " *";
+            Text = "RTUDesk — " + (workspacePath == null ? "Untitled" : Path.GetFileName(workspacePath)) + " *";
         }
 
         public DataWindow NewDocument(DocumentState state)

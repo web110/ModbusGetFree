@@ -1,0 +1,21 @@
+# REQ-20261224-rtudesk
+
+- 编号及名称：REQ-20261224-rtudesk
+- 提出日期：2026-12-24
+- 状态：待验收
+- 背景与目标：本地预览 RTUDesk 名称
+- 使用场景：启动、工作区操作、帮助与异常提示
+- 功能范围：显示名称、程序属性、随包说明
+- 不包含的内容：不改功能、仓库、远程、文件名，不提交推送发布
+- 输入、输出与界面行为：界面显示 RTUDesk，保留工作区名称和修改标记
+- 兼容性和异常处理要求：沿用程序集标识、更新包名、配置及原错误处理
+- 验收标准（可观察、可验证）：标题、帮助、关于及提示使用新名，回归及三份程序一致性检查通过
+- 待确认问题与暂定假设：无待确认项，沿用原图标
+- 用户确认记录：2026-12-24 用户明确要求仅更改显示名并本地预览
+- 实现方案及涉及模块：修改 MainWindow、AppBrand、菜单、语言表、文件过滤器和更新提示，版本 1.14 → 1.15。基线 main 98ea0e6d18d2f7d263f23b0c446f51abc83bdb89，保留已改 preferences.xml 和未跟踪 Release/preferences.xml、ModbusGetFree_V1.13_Codex_2026-12-04-1636.txt
+- 验证计划：执行常规、UI、更新测试，扫描残留名称并打包核验
+- 需求变更记录（日期、原因、影响、确认结果）：无变更
+- 最终修改内容：已按方案完成主窗口、工作区、帮助、关于、多语言、弹窗、另存为、产品属性、十种语言说明及 ProductTests 更新，保留原标识和地址。已打包，未提交、推送或发布。
+- 验证结果与证据：./test.ps1（18 组）、./test-ui-regression.ps1（11 组）、./test-updates.ps1（95 项）均退出 0。对应本地 tests/run/ 下 20261224-132130、20261224-132203、updates-20261224-132221，首目录 About.png 和 Preview.txt 记录实际窗口。./make-update-package.ps1 和 ./verify-release.ps1 -Tag v1.15 通过，根目录、Release 和 ZIP 内 ModbusGetFree.exe 均为 1.15.0.0，SHA256 F659B85698982CA66F897F2D2372B42D71F6440730542AB53D437168D07029EE。ZIP 为 Release/ModbusGetFree-update.zip，未含偏好。git remote -v 确认 origin 仍为 https://github.com/web110/ModbusGetFree.git。
+- 未验证事项及已知限制：未逐语言目视、未实机通信或在线升级，说明中的历史截图未更新，未涉及 Modbus Poll 类型或格式调整
+- 交付位置：根目录及 Release/

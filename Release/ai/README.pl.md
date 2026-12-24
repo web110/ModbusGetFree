@@ -1,4 +1,4 @@
-# ModbusGetFree — Port danych
+# RTUDesk — Port danych
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ Domyślnie używany jest język wyświetlania systemu. Wybierz go poleceniem `Ai
 
 ## Właściwa aplikacja
 
-Uruchom `ModbusGetFree.exe`, połącz urządzenie i zbieraj dane normalnie. Otwórz **Pomoc > Port danych** i włącz interfejs. Domyślnie jest wyłączony; każde włączenie tworzy nowy token, a zatrzymanie go unieważnia. Nasłuchuje tylko lokalnie pod `http://127.0.0.1:18765`, bez administratora i otwierania zapory. Zajęty port powoduje zgłoszenie błędu uruchomienia. Otwórz stronę z okna dialogowego, aby sprawdzić rzeczywisty obraz danych. Token przychodzi we fragmencie URL i jest natychmiast usuwany; nie jest zapisywany na dysku ani w pamięci lokalnej przeglądarki. Brak skryptów zewnętrznych.
+Uruchom `RTUDesk.exe`, połącz urządzenie i zbieraj dane normalnie. Otwórz **Pomoc > Port danych** i włącz interfejs. Domyślnie jest wyłączony; każde włączenie tworzy nowy token, a zatrzymanie go unieważnia. Nasłuchuje tylko lokalnie pod `http://127.0.0.1:18765`, bez administratora i otwierania zapory. Zajęty port powoduje zgłoszenie błędu uruchomienia. Otwórz stronę z okna dialogowego, aby sprawdzić rzeczywisty obraz danych. Token przychodzi we fragmencie URL i jest natychmiast usuwany; nie jest zapisywany na dysku ani w pamięci lokalnej przeglądarki. Brak skryptów zewnętrznych.
 
 ## Klient MCP
 
@@ -19,10 +19,10 @@ Wymagany Python 3.9+, bez dodatkowych pakietów. Dodaj poniższą pełną konfig
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

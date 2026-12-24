@@ -1,4 +1,4 @@
-# ModbusGetFree — 数据接口
+# RTUDesk — 数据接口
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@
 
 ## 在正式软件中使用
 
-启动 `ModbusGetFree.exe`，正常连接并采集，然后打开 **帮助 > 数据接口**，启用接口。默认关闭，每次启用生成新令牌，停止后失效。固定地址 `http://127.0.0.1:18765`，只监听本机，不需管理员权限或开放防火墙。端口占用时报告启动失败。通过对话框打开演示页可检查实际软件快照。令牌通过 URL 片段传入后立即清除，不写入磁盘或浏览器本地存储；页面没有第三方脚本。
+启动 `RTUDesk.exe`，正常连接并采集，然后打开 **帮助 > 数据接口**，启用接口。默认关闭，每次启用生成新令牌，停止后失效。固定地址 `http://127.0.0.1:18765`，只监听本机，不需管理员权限或开放防火墙。端口占用时报告启动失败。通过对话框打开演示页可检查实际软件快照。令牌通过 URL 片段传入后立即清除，不写入磁盘或浏览器本地存储；页面没有第三方脚本。
 
 ## 通过 MCP 连接外部模型
 
@@ -19,10 +19,10 @@
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

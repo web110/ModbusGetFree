@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Windows.Forms;
 using System.Xml.Serialization;
-using ModbusGetFree;
+using RTUDesk;
 class MbpLayoutTests
 {
  static void Check(bool ok,string name){if(!ok)throw new Exception(name);}

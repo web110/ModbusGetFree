@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 数据导出及文本/Excel 日志启停。

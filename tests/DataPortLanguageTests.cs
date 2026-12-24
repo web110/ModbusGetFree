@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
-using ModbusGetFree;
+using RTUDesk;
 
 class DataPortLanguageTests
 {

@@ -1,4 +1,4 @@
-# ModbusGetFree
+# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,9 +8,9 @@ Conception : Jim NI. Copyright © 2026 Jim NI. Licence [MIT](LICENSE).
 
 ## Téléchargement et utilisation
 
-**Pour utiliser le logiciel, téléchargez uniquement le contenu du [dossier Release](Release/) ; le code source et les tests ne sont pas nécessaires.** Téléchargez `ModbusGetFree-update.zip` dans la [dernière version GitHub](https://github.com/web110/ModbusGetFree/releases/latest), extrayez-le entièrement, puis lancez `ModbusGetFree.exe`. Conservez le dossier `assets` à côté du programme. Windows .NET Framework 4.5 ou ultérieur est requis.
+**Pour utiliser le logiciel, téléchargez uniquement le contenu du [dossier Release](Release/) ; le code source et les tests ne sont pas nécessaires.** Téléchargez `RTUDesk-update.zip` dans la [dernière version GitHub](https://github.com/web110/RTUDesk/releases/latest), extrayez-le entièrement, puis lancez `RTUDesk.exe`. Conservez le dossier `assets` à côté du programme. Windows .NET Framework 4.5 ou ultérieur est requis.
 
-Le logiciel prend en charge les **mises à jour automatiques**, à activer dans **Aide → À propos de ModbusGetFree**. En cas d’échec de connexion à GitHub, la prochaine tentative aura lieu au prochain lancement.
+Le logiciel prend en charge les **mises à jour automatiques**, à activer dans **Aide → À propos de RTUDesk**. En cas d’échec de connexion à GitHub, la prochaine tentative aura lieu au prochain lancement.
 
 ## Fenêtre principale
 
@@ -24,7 +24,7 @@ La langue par défaut est **l’anglais**. Le menu **Language**, placé avant Ai
 
 ## Utilisation et compilation
 
-Lancez `ModbusGetFree.exe`. Pour compiler, exécutez `./build.ps1` dans PowerShell avec le compilateur Windows .NET Framework. Les sources C# se trouvent dans `src`.
+Lancez `RTUDesk.exe`. Pour compiler, exécutez `./build.ps1` dans PowerShell avec le compilateur Windows .NET Framework. Les sources C# se trouvent dans `src`.
 
 ## Fonctions
 
@@ -45,6 +45,6 @@ Renseignez l’URL HTTPS du projet dans `github-repository.txt` pour la boîte �
 
 ## Mises à jour automatiques
 
-Activez les mises à jour dans **Aide → À propos de ModbusGetFree** (désactivées par défaut). Choisissez la mise à jour immédiate, le téléchargement en arrière-plan avec installation au prochain lancement, ou l’ignorance pour cette fois. Le choix en arrière-plan est limité à cette session. [Instructions de mise à jour et de publication](UPDATES.md) (anglais/chinois).
+Activez les mises à jour dans **Aide → À propos de RTUDesk** (désactivées par défaut). Choisissez la mise à jour immédiate, le téléchargement en arrière-plan avec installation au prochain lancement, ou l’ignorance pour cette fois. Le choix en arrière-plan est limité à cette session. [Instructions de mise à jour et de publication](UPDATES.md) (anglais/chinois).
 
 GitHub est vérifié une seule fois par lancement. En cas d’échec de connexion ou d’expiration du délai, aucune reconnexion ni nouvelle tentative n’a lieu pendant cette session ; la prochaine tentative aura lieu au prochain lancement. La communication série reste inchangée.

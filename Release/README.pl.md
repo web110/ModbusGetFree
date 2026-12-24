@@ -1,4 +1,4 @@
-# ModbusGetFree
+# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,9 +8,9 @@ Projekt: Jim NI. Copyright © 2026 Jim NI. Licencja [MIT](LICENSE).
 
 ## Pobieranie i używanie
 
-**Aby korzystać z programu, wystarczy pobrać zawartość [folderu Release](Release/); kod źródłowy i testy nie są potrzebne.** Pobierz `ModbusGetFree-update.zip` z [najnowszego wydania GitHub](https://github.com/web110/ModbusGetFree/releases/latest), rozpakuj cały plik i uruchom `ModbusGetFree.exe`. Folder `assets` musi znajdować się obok programu. Wymagany jest Windows .NET Framework 4.5 lub nowszy.
+**Aby korzystać z programu, wystarczy pobrać zawartość [folderu Release](Release/); kod źródłowy i testy nie są potrzebne.** Pobierz `RTUDesk-update.zip` z [najnowszego wydania GitHub](https://github.com/web110/RTUDesk/releases/latest), rozpakuj cały plik i uruchom `RTUDesk.exe`. Folder `assets` musi znajdować się obok programu. Wymagany jest Windows .NET Framework 4.5 lub nowszy.
 
-Program obsługuje **automatyczne aktualizacje**, włączane w **Pomoc → O ModbusGetFree**. Nieudane połączenie z GitHub jest ponawiane dopiero przy następnym uruchomieniu.
+Program obsługuje **automatyczne aktualizacje**, włączane w **Pomoc → O RTUDesk**. Nieudane połączenie z GitHub jest ponawiane dopiero przy następnym uruchomieniu.
 
 ## Okno główne
 
@@ -24,7 +24,7 @@ Domyślnym językiem jest **angielski**. Menu **Language**, przed menu pomocy, u
 
 ## Uruchamianie i kompilacja
 
-Uruchom `ModbusGetFree.exe`. Aby skompilować program, wykonaj `./build.ps1` w PowerShell z kompilatorem Windows .NET Framework. Kod C# znajduje się w `src`.
+Uruchom `RTUDesk.exe`. Aby skompilować program, wykonaj `./build.ps1` w PowerShell z kompilatorem Windows .NET Framework. Kod C# znajduje się w `src`.
 
 ## Funkcje
 
@@ -45,6 +45,6 @@ Wpisz adres HTTPS projektu do `github-repository.txt`, aby wyświetlać go w okn
 
 ## Automatyczne aktualizacje
 
-Włącz aktualizacje w **Pomoc → O ModbusGetFree** (domyślnie wyłączone). Dostępne są: aktualizacja teraz, pobieranie w tle z instalacją przy następnym uruchomieniu oraz pominięcie tym razem. Wybór pobierania w tle dotyczy tylko bieżącej sesji. [Instrukcje aktualizacji i publikowania](UPDATES.md) (angielski/chiński).
+Włącz aktualizacje w **Pomoc → O RTUDesk** (domyślnie wyłączone). Dostępne są: aktualizacja teraz, pobieranie w tle z instalacją przy następnym uruchomieniu oraz pominięcie tym razem. Wybór pobierania w tle dotyczy tylko bieżącej sesji. [Instrukcje aktualizacji i publikowania](UPDATES.md) (angielski/chiński).
 
 GitHub jest sprawdzany tylko raz przy uruchomieniu. Jeśli połączenie nie powiedzie się lub upłynie limit czasu, program nie ponawia połączenia ani próby w tej sesji; kolejna próba nastąpi przy następnym uruchomieniu. Komunikacja szeregowa pozostaje bez zmian.

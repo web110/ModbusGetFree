@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Drawing;using System.Windows.Forms;using ModbusGetFree;
+﻿using System;using System.IO;using System.Linq;using System.Drawing;using System.Windows.Forms;using RTUDesk;
 class DisplayFixTests {
  static int checks;
  static void Check(bool pass,string name){if(!pass)throw new Exception(name);checks++;Console.WriteLine("PASS "+name);}

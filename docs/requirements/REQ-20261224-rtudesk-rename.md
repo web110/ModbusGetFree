@@ -1,0 +1,21 @@
+# REQ-20261224-rtudesk-rename
+
+- 编号及名称：REQ-20261224-rtudesk-rename
+- 提出日期：2026-12-24
+- 状态：已实现单包，目录改名阻塞，待验收
+- 背景与目标：本地项目统一为 RTUDesk
+- 使用场景：构建、更新、桌面使用
+- 功能范围：单一程序、更新包、官方地址、测试和文档；排查目录占用并仅在安全时改名
+- 不包含的内容：不改个人数据，不重写历史，不覆盖已有远端发布
+- 输入、输出与界面行为：仅 RTUDesk.exe 和 RTUDesk-update.zip，默认 https://github.com/web110/RTUDesk
+- 兼容性和异常处理要求：保留偏好和文档格式、显式自定义配置，取消旧链接映射和旧版本支持
+- 验收标准（可观察、可验证）：仅生成并接受指定更新包，三份程序一致，回归通过，偏好哈希不变，核实目录句柄及 Git
+- 待确认问题与暂定假设：无
+- 用户确认记录：2026-12-24 用户确认统一名称和本地 origin，最终明确取消向下兼容
+- 实现方案及涉及模块：main 98ea0e6d18d2f7d263f23b0c446f51abc83bdb89，保留已有 1.15 至 1.17 更名、图标、源码、测试、文档和个人配置及报告。更新 AppBrand、UpdateService、脚本和文档至 1.18。
+- 验证计划：运行常规、界面、更新、打包及临时索引检查，检查句柄、路径、配置哈希和 origin
+- 需求变更记录（日期、原因、影响、确认结果）：2026-12-24 用户修正，撤销先前双包方案及地址迁移，历史记录仅供追溯。后续用户授权核验后提交、推送 origin/main 并正式发布 v1.18。
+- 最终修改内容：发布前停止跟踪个人偏好，保留本地副本，检查脚本只允许从索引删除个人文件，示例改用通用路径。1.18 已删除兼容构建、旧地址映射、非标准附件候选和旧版交付包，更新脚本、测试、说明及发布检查。单包校验名称、仓库、标签及下载路径。默认与本地 origin 均指向 web110/RTUDesk，main 跟踪 origin/main。历史记录及个人文件未清理。
+- 验证结果与证据：./test.ps1、./test-ui-regression.ps1、./test-updates.ps1 退出 0，分别为 18 组、11 组、100 项，见 tests/run/publish118/clean/tests/run/ 下 20261224-135448、20261224-135517、updates-20261224-135532。./make-update-package.ps1、./verify-release.ps1 -Tag v1.18 通过，根目录、便携版及 ZIP 内程序 SHA256 50D98172A9585D70B63A512BACA78566DDDB823FA127D912DAD757BAF2E5EABD，ZIP SHA256 1BAAA8F82FCD477A0D5B7B86F23F67A4BE31916AEA8E775195C0D59722FC1344。两份 preferences.xml 与 tests/run/rename117/settings.txt 基线哈希相同。tests/run/path118/RTUDesk 独立构建、打包和校验通过。发布前在实际暂存区运行 ./check-project.ps1，通过。
+- 未验证事项及已知限制：已在改名后的 RTUDesk 目录核对 Git 和构建。未进行物理串口、真实设备或已安装客户端重启升级测试。
+- 交付位置：RTUDesk.exe、Release/RTUDesk.exe、Release/RTUDesk-update.zip

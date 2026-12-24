@@ -14,9 +14,11 @@ using System.Web.Script.Serialization;
 using System.Xml;
 using System.Xml.Serialization;
 
-[assembly: AssemblyVersion("1.14.0.0")]
-[assembly: AssemblyFileVersion("1.14.0.0")]
-namespace ModbusGetFree
+[assembly: AssemblyTitle("RTUDesk")]
+[assembly: AssemblyProduct("RTUDesk")]
+[assembly: AssemblyVersion("1.18.0.0")]
+[assembly: AssemblyFileVersion("1.18.0.0")]
+namespace RTUDesk
 {
     public sealed class UpdateRelease
     {
@@ -35,7 +37,9 @@ namespace ModbusGetFree
     public static class UpdateService
     {
         const long MaxBytes = 150 * 1024 * 1024;
-        const string PackageName = "ModbusGetFree-update.zip";
+        const string ProductId = "RTUDesk";
+        const string ExecutableName = ProductId + ".exe";
+        const string PackageName = ProductId + "-update.zip";
         // Test assemblies can redirect staging without changing the user's update cache.
         internal static string CacheRoot = null;
         public static Version ParseVersion(string text)
@@ -63,30 +67,27 @@ namespace ModbusGetFree
             string tag = Convert.ToString(data["tag_name"]);
             var version = ParseVersion(tag);
             if (version == null || version <= ParseVersion(currentVersion)) return null;
-            string path = new Uri(repository).AbsolutePath.TrimEnd('/') + "/releases/download/";
-            var candidates = new List<UpdateRelease>();
+            string expectedUrl = repository.TrimEnd('/') + "/releases/download/" + tag + "/" + PackageName;
             foreach (Dictionary<string, object> asset in (IEnumerable)data["assets"])
             {
                 string name = Convert.ToString(asset["name"]);
-                if (!name.StartsWith("ModbusGetFree", StringComparison.OrdinalIgnoreCase) || !name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) continue;
+                if (name != PackageName) continue;
                 string download = Convert.ToString(asset["browser_download_url"]);
                 Uri uri;
                 long size = Convert.ToInt64(asset["size"]);
                 if (!Uri.TryCreate(download, UriKind.Absolute, out uri) || uri.Scheme != "https" || uri.Host != "github.com" ||
-                    !uri.AbsolutePath.StartsWith(path, StringComparison.Ordinal) || size <= 0 || size > MaxBytes) continue;
+                    download != expectedUrl || size <= 0 || size > MaxBytes) continue;
                 object digest;
-                candidates.Add(new UpdateRelease { Version = tag, DownloadUrl = download, Size = size,
-                    Digest = asset.TryGetValue("digest", out digest) ? Convert.ToString(digest) : "" });
-                // A deliberately named update archive takes precedence over full project archives.
-                if (name.Equals(PackageName, StringComparison.OrdinalIgnoreCase)) return candidates.Last();
+                return new UpdateRelease { Version = tag, DownloadUrl = download, Size = size,
+                    Digest = asset.TryGetValue("digest", out digest) ? Convert.ToString(digest) : "" };
             }
-            return candidates.Count == 1 ? candidates[0] : null;
+            return null;
         }
         static WebClient Client()
         {
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var client = new WebClient();
-            client.Headers[HttpRequestHeader.UserAgent] = "ModbusGetFree/" + AppBrand.Version;
+            client.Headers[HttpRequestHeader.UserAgent] = "RTUDesk/" + AppBrand.Version;
             client.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
             return client;
         }
@@ -170,7 +171,7 @@ namespace ModbusGetFree
             token.ThrowIfCancellationRequested();
             var request = (HttpWebRequest)WebRequest.Create(url);
             request.Method = "HEAD";
-            request.UserAgent = "ModbusGetFree/" + AppBrand.Version;
+            request.UserAgent = "RTUDesk/" + AppBrand.Version;
             request.AllowAutoRedirect = followRedirects;
             using (token.Register(request.Abort))
                 return (HttpWebResponse)await request.GetResponseAsync();
@@ -180,7 +181,7 @@ namespace ModbusGetFree
             using (var sha = SHA256.Create())
             {
                 string key = BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(Path.GetFullPath(target).ToUpperInvariant()))).Replace("-", "").Substring(0, 24);
-                string root = CacheRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ModbusGetFree", "Updates");
+                string root = CacheRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ProductId, "Updates");
                 return Path.Combine(root, key);
             }
         }
@@ -237,11 +238,11 @@ namespace ModbusGetFree
                     total += entry.Length;
                     if (total > MaxBytes || archive.Entries.Count > 5000) throw new InvalidDataException("Update archive is too large.");
                 }
-                var executables = archive.Entries.Where(e => e.FullName.Replace('\\', '/').EndsWith("ModbusGetFree.exe", StringComparison.OrdinalIgnoreCase)).ToArray();
-                if (executables.Length != 1) throw new InvalidDataException("Update must contain one ModbusGetFree.exe.");
+                var executables = archive.Entries.Where(e => e.FullName.Replace('\\', '/').EndsWith(ExecutableName, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (executables.Length != 1) throw new InvalidDataException("Update must contain one " + ExecutableName + ".");
                 string exePath = executables[0].FullName.Replace('\\', '/');
-                if (exePath.Split('/').Last() != "ModbusGetFree.exe") throw new InvalidDataException("Invalid update executable.");
-                string prefix = exePath.Substring(0, exePath.Length - "ModbusGetFree.exe".Length);
+                if (exePath.Split('/').Last() != ExecutableName) throw new InvalidDataException("Invalid update executable.");
+                string prefix = exePath.Substring(0, exePath.Length - ExecutableName.Length);
                 foreach (var entry in archive.Entries)
                 {
                     string full = entry.FullName.Replace('\\', '/');
@@ -255,9 +256,9 @@ namespace ModbusGetFree
                     pending.Files.Add(new UpdateFile { Name = relative, Hash = Hash(output) });
                 }
             }
-            string program = Path.Combine(content, "ModbusGetFree.exe");
+            string program = Path.Combine(content, ExecutableName);
             var assembly = AssemblyName.GetAssemblyName(program);
-            if (assembly.Name != "ModbusGetFree" || ParseVersion(assembly.Version.ToString()) != ParseVersion(version) || !IsExecutable(program))
+            if (assembly.Name != ProductId || ParseVersion(assembly.Version.ToString()) != ParseVersion(version) || !IsExecutable(program))
                 throw new InvalidDataException("Update executable version does not match its release.");
             string manifest = Path.Combine(stage, "manifest.xml");
             using (var stream = File.Create(manifest)) new XmlSerializer(typeof(PendingUpdate)).Serialize(stream, pending);
@@ -280,7 +281,7 @@ namespace ModbusGetFree
         public static bool IsProgramFile(string relative)
         {
             if (relative.Contains(":") || relative.Split('/').Any(p => p == ".." || p.Length == 0)) return false;
-            return relative == "ModbusGetFree.exe" || relative == "LICENSE" || relative == "UPDATES.md" ||
+            return relative == ExecutableName || relative == "LICENSE" || relative == "UPDATES.md" ||
                 (relative.StartsWith("README", StringComparison.Ordinal) && !relative.Contains('/') && relative.EndsWith(".md", StringComparison.OrdinalIgnoreCase)) ||
                 (relative.StartsWith("assets/", StringComparison.Ordinal) && new[] { ".png", ".ico", ".svg" }.Contains(Path.GetExtension(relative).ToLowerInvariant()));
         }
@@ -295,7 +296,7 @@ namespace ModbusGetFree
             if (!Path.GetFullPath(manifest).StartsWith(cache, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Invalid update staging directory.");
             var pending = ReadManifest(manifest);
             if (!string.Equals(pending.Target, Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase) || ParseVersion(pending.Version) == null || ParseVersion(pending.Version) <= ParseVersion(AppBrand.Version) ||
-                pending.Files == null || pending.Files.Count == 0 || pending.Files.Count > 5000 || pending.Files.Count(f => f.Name == "ModbusGetFree.exe") != 1)
+                pending.Files == null || pending.Files.Count == 0 || pending.Files.Count > 5000 || pending.Files.Count(f => f.Name == ExecutableName) != 1)
                 throw new InvalidDataException("Invalid pending update.");
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var file in pending.Files)
@@ -303,8 +304,8 @@ namespace ModbusGetFree
                 if (!IsProgramFile(file.Name) || !names.Add(file.Name) || Hash(Path.Combine(Path.GetDirectoryName(manifest), "content", file.Name)) != file.Hash)
                     throw new InvalidDataException("Pending update validation failed.");
             }
-            var payload = AssemblyName.GetAssemblyName(Path.Combine(Path.GetDirectoryName(manifest), "content", "ModbusGetFree.exe"));
-            if (payload.Name != "ModbusGetFree" || ParseVersion(payload.Version.ToString()) != ParseVersion(pending.Version) || !IsExecutable(Path.Combine(Path.GetDirectoryName(manifest), "content", "ModbusGetFree.exe"))) throw new InvalidDataException("Invalid pending executable version.");
+            var payload = AssemblyName.GetAssemblyName(Path.Combine(Path.GetDirectoryName(manifest), "content", ExecutableName));
+            if (payload.Name != ProductId || ParseVersion(payload.Version.ToString()) != ParseVersion(pending.Version) || !IsExecutable(Path.Combine(Path.GetDirectoryName(manifest), "content", ExecutableName))) throw new InvalidDataException("Invalid pending executable version.");
             return pending;
         }
         public static string FindPending(string target)
@@ -340,7 +341,7 @@ namespace ModbusGetFree
             catch (Exception ex)
             {
                 File.WriteAllText(Path.Combine(stage, "update-error.txt"), ex.ToString());
-                System.Windows.Forms.MessageBox.Show(Language.Text("Update installation failed. Your previous version was kept.") + "\r\n" + Path.Combine(stage, "update-error.txt"), "ModbusGetFree");
+                System.Windows.Forms.MessageBox.Show(Language.Text("Update installation failed. Your previous version was kept.") + "\r\n" + Path.Combine(stage, "update-error.txt"), "RTUDesk");
             }
         }
         public static void Install(string manifest, string target)

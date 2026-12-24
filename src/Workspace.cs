@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 工作区文件模型：一个连接配置和多个数据窗口状态。

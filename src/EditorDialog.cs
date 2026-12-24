@@ -2,7 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 通用参数对话框的布局辅助基类。

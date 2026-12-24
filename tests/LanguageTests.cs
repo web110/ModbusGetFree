@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Xml.Serialization;
-using ModbusGetFree;
+using RTUDesk;
 class LanguageTests
 {
     [STAThread] static int Main()

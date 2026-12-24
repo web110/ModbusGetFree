@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 一个数据组的独立显示定义。Address 是协议地址；原始寄存器始终按读取顺序保存。

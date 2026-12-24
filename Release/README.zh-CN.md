@@ -1,4 +1,4 @@
-﻿# ModbusGetFree
+﻿# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,13 +8,13 @@
 
 ## 下载与使用
 
-**如果只是想使用本软件，仅下载 [Release 文件夹](Release/) 的内容即可，无需下载源码和测试文件。** 最方便的方法是从 [GitHub 最新 Release](https://github.com/web110/ModbusGetFree/releases/latest) 下载 `ModbusGetFree-update.zip`，完整解压后运行 `ModbusGetFree.exe`。请将 `assets` 文件夹与程序放在同一目录。需要 Windows .NET Framework 4.5 或更高版本。
+**如果只是想使用本软件，仅下载 [Release 文件夹](Release/) 的内容即可，无需下载源码和测试文件。** 最方便的方法是从 [GitHub 最新 Release](https://github.com/web110/RTUDesk/releases/latest) 下载 `RTUDesk-update.zip`，完整解压后运行 `RTUDesk.exe`。请将 `assets` 文件夹与程序放在同一目录。需要 Windows .NET Framework 4.5 或更高版本。
 
-软件具有**自动升级功能**。在 **帮助 → 关于 ModbusGetFree** 中启用开关后，启动时检查新版，可选择立即升级、后台下载并于下次启动应用，或本次不升级。连接 GitHub 失败后，本次不重试，下次启动再尝试。
+软件具有**自动升级功能**。在 **帮助 → 关于 RTUDesk** 中启用开关后，启动时检查新版，可选择立即升级、后台下载并于下次启动应用，或本次不升级。连接 GitHub 失败后，本次不重试，下次启动再尝试。
 
 ## 主界面截图
 
-![ModbusGetFree 中文主界面](assets/screenshots/main-window-zh-CN.png)
+![RTUDesk 中文主界面](assets/screenshots/main-window-zh-CN.png)
 
 截图为连接前的中文主界面。可通过 **Language** 切换界面语言。
 
@@ -24,7 +24,7 @@
 
 ## 运行与构建
 
-运行 `ModbusGetFree.exe` 即可启动。使用 PowerShell 执行 `./build.ps1`，通过 Windows .NET Framework 编译器构建。无需安装其他运行时包。可在 VS Code 中打开此文件夹，编辑 `src` 目录下的 C# 源文件。
+运行 `RTUDesk.exe` 即可启动。使用 PowerShell 执行 `./build.ps1`，通过 Windows .NET Framework 编译器构建。无需安装其他运行时包。可在 VS Code 中打开此文件夹，编辑 `src` 目录下的 C# 源文件。
 
 ## 功能
 
@@ -36,7 +36,7 @@
 - FC22：AND/OR 掩码，提供 32 个独立位控件。
 - FC23：读写范围分别设置、类型化写入编辑，以及独立的读取结果。
 - 独立显示格式、缩放、字体和颜色设置，以及图表、通信流量捕获和原始数据测试中心。
-- 数据窗口可保存为 `.mpdoc` 或 `.mbp`，工作区保存为 `.mprtu`。MBP 保存保留原内部版本，另存为可选 v7、v9、v12 XML。MBP 当前支持 FC03/04、1～125 个寄存器，以及已验证的全部 28 种显示格式/字节序组合；不支持的设置会拒绝或明确提示。详见 [v1.11 发布说明](https://github.com/web110/ModbusGetFree/releases/tag/v1.11)。
+- 数据窗口可保存为 `.mpdoc` 或 `.mbp`，工作区保存为 `.mprtu`。MBP 保存保留原内部版本，另存为可选 v7、v9、v12 XML。MBP 当前支持 FC03/04、1～125 个寄存器，以及已验证的全部 28 种显示格式/字节序组合；不支持的设置会拒绝或明确提示。详见 [v1.11 发布说明](https://github.com/web110/RTUDesk/releases/tag/v1.11)。
 
 应用程序内置“帮助主题”。本 README 是开发者文档，不会从应用程序的“帮助”菜单链接打开。
 
@@ -61,7 +61,7 @@
 
 ## 自动升级
 
-在 **Help → About ModbusGetFree（帮助 → 关于）** 中打开“允许自动升级”开关（默认关闭）。有新版本时可选择“立即升级”“后台升级”（下载后下次启动应用，选择仅本次有效）或“本次不升级”。详见[升级与发布说明](UPDATES.md)。
+在 **Help → About RTUDesk（帮助 → 关于）** 中打开“允许自动升级”开关（默认关闭）。有新版本时可选择“立即升级”“后台升级”（下载后下次启动应用，选择仅本次有效）或“本次不升级”。详见[升级与发布说明](UPDATES.md)。
 
 每次启动只检查一次 GitHub。连接失败或超时后，本次运行不重连、不重试，等下次启动再尝试，不影响串口通信。
 

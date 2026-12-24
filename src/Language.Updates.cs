@@ -1,4 +1,4 @@
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public static partial class Language
     {

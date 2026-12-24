@@ -1,6 +1,6 @@
 ﻿using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 通用对话框中插入多行内容区域的布局辅助方法。

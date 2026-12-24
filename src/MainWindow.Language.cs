@@ -1,5 +1,5 @@
 ﻿using System.Windows.Forms;
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public partial class MainWindow
     {

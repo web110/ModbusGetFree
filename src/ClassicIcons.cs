@@ -3,7 +3,7 @@ using System.IO;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 优先读取 assets/icons/active 中可编辑的 PNG；缺失时使用自绘图标。

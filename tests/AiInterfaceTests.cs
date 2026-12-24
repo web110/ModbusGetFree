@@ -2,7 +2,7 @@ using System;
 using System.Net;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ModbusGetFree;
+using RTUDesk;
 
 class AiInterfaceTests
 {

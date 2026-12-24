@@ -1,6 +1,6 @@
 ﻿using System.IO.Ports;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 串口连接参数。只保存配置，不负责打开串口。

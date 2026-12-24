@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public partial class DataWindow
     {

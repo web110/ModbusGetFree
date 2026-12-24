@@ -35,13 +35,13 @@
 用户于 2026-12-04 确认：每次软件改进或缺陷修复交付时，都要递增版本号并更新项目内 `Release/` 的便携版与更新包。
 
 - 同步修改 `src/AppBrand.cs` 的显示版本，以及 `src/UpdateService.cs` 的程序集版本和文件版本。沿用现有版本序列，保持三个版本对应，例如 `1.12` 与 `1.12.0.0`。
-- 更新 `docs/releases/v<版本>.md`，记录本次改动及验证情况。运行 `make-update-package.ps1`，同步根目录程序、`Release/ModbusGetFree.exe`、便携版说明和 `Release/ModbusGetFree-update.zip`。
+- 更新 `docs/releases/v<版本>.md`，记录本次改动及验证情况。运行 `make-update-package.ps1`，同步根目录程序、`Release/RTUDesk.exe`、便携版说明和 `Release/RTUDesk-update.zip`。
 - 交付前核对根目录、便携版、更新包中的程序版本和文件一致性。更新包不包含用户偏好和数据文件。
 - 在线发布时，GitHub 正式 Release 的标签、更新包和程序版本必须一致。仓库内 Release 更新与 GitHub 正式发布的步骤见 [UPDATES.md](UPDATES.md)。
 
 ## 发布自动更新
 
-用户于 2026-12-04 确认：交付给旧版客户端的更新必须发布为 GitHub 正式 Release，并上传与版本标签一致的 `ModbusGetFree-update.zip`。推送 main 后，还需确认 GitHub 最新正式 Release、附件可下载，以及旧版开启更新后能在重启时发现该版本。没有完成实机验证时，应明确记录。
+2026-12-24 用户修正，仅交付 RTUDesk 单包。面向 RTUDesk 客户端的更新必须发布为 GitHub 正式 Release，并上传与版本标签一致的 `RTUDesk-update.zip`。推送 main 后，还需确认 GitHub 最新正式 Release、附件可下载，以及RTUDesk 较早版本开启更新后能在重启时发现该版本。没有完成实机验证时，应明确记录。
 
 ## 提交与发布检查清单
 
@@ -67,5 +67,5 @@
 ### 推送及发布后
 
 - [ ] 推送后刷新远端引用，核对本地 HEAD、本地 origin/main 和 GitHub main 的提交号，检查工作区并说明剩余差异。通过连接器直接更新远端时也要执行。不得通过强制重置、还原或删除用户文件消除差异。
-- [ ] 发布后核对最新正式 Release、标签目标、附件下载及下载文件 SHA-256，并在开启自动更新的旧版上重启验证发现新版本。仅看到附件名称或远端摘要不能算下载验证通过。
+- [ ] 发布后核对最新正式 Release、标签目标、附件下载及下载文件 SHA-256，并在开启自动更新的 RTUDesk 较早版本上重启验证发现新版本。仅看到附件名称或远端摘要不能算下载验证通过。
 - [ ] 将实际结果补入需求记录并在交付回复中说明。权限、网络或设备限制导致未完成时，逐项写明阻塞原因、影响和待验证事项。已发布但验证未完成时标记为“已发布，待验证”，不得宣称全部完成。后续仅补充验证记录无需重新发版。

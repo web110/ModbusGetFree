@@ -1,4 +1,4 @@
-# ModbusGetFree — Puerto de datos
+# RTUDesk — Puerto de datos
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ El lanzador usa por defecto el idioma de pantalla del sistema. Puede elegirlo co
 
 ## Aplicación real
 
-Abra `ModbusGetFree.exe`, conecte el equipo y adquiera datos normalmente. Entre en **Ayuda > Puerto de datos** y habilite la interfaz. Está desactivada por defecto; cada activación genera un token nuevo que caduca al detenerla. Solo escucha en `http://127.0.0.1:18765`, sin permisos de administrador ni apertura del cortafuegos. Si el puerto está ocupado, informa del fallo. Abra la página desde el diálogo para comprobar la instantánea real. El token se recibe en el fragmento URL y se elimina inmediatamente; no se guarda en disco ni en almacenamiento local del navegador. No hay scripts de terceros.
+Abra `RTUDesk.exe`, conecte el equipo y adquiera datos normalmente. Entre en **Ayuda > Puerto de datos** y habilite la interfaz. Está desactivada por defecto; cada activación genera un token nuevo que caduca al detenerla. Solo escucha en `http://127.0.0.1:18765`, sin permisos de administrador ni apertura del cortafuegos. Si el puerto está ocupado, informa del fallo. Abra la página desde el diálogo para comprobar la instantánea real. El token se recibe en el fragmento URL y se elimina inmediatamente; no se guarda en disco ni en almacenamiento local del navegador. No hay scripts de terceros.
 
 ## Cliente MCP
 
@@ -19,10 +19,10 @@ Se requiere Python 3.9+, sin paquetes adicionales. Añada la configuración comp
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

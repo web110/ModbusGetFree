@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 程序偏好配置，包括自动连接、默认窗口定义和最近文件列表。

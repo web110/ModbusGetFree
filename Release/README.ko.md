@@ -1,4 +1,4 @@
-# ModbusGetFree
+# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,9 +8,9 @@ C# / Windows Forms로 개발한 Windows용 Modbus RTU 데스크톱 도구입니�
 
 ## 다운로드 및 사용
 
-**프로그램만 사용하려면 [Release 폴더](Release/)의 내용만 다운로드하면 됩니다. 소스 코드와 테스트 파일은 필요하지 않습니다.** [GitHub 최신 릴리스](https://github.com/web110/ModbusGetFree/releases/latest)에서 `ModbusGetFree-update.zip`을 다운로드하여 전체 압축을 푼 뒤 `ModbusGetFree.exe`를 실행하세요. `assets` 폴더를 실행 파일과 같은 위치에 두세요. Windows .NET Framework 4.5 이상이 필요합니다.
+**프로그램만 사용하려면 [Release 폴더](Release/)의 내용만 다운로드하면 됩니다. 소스 코드와 테스트 파일은 필요하지 않습니다.** [GitHub 최신 릴리스](https://github.com/web110/RTUDesk/releases/latest)에서 `RTUDesk-update.zip`을 다운로드하여 전체 압축을 푼 뒤 `RTUDesk.exe`를 실행하세요. `assets` 폴더를 실행 파일과 같은 위치에 두세요. Windows .NET Framework 4.5 이상이 필요합니다.
 
-**자동 업데이트 기능**을 지원합니다. **도움말 → ModbusGetFree 정보**에서 활성화할 수 있습니다. GitHub 연결에 실패하면 다음 실행 시에만 다시 시도합니다.
+**자동 업데이트 기능**을 지원합니다. **도움말 → RTUDesk 정보**에서 활성화할 수 있습니다. GitHub 연결에 실패하면 다음 실행 시에만 다시 시도합니다.
 
 ## 메인 화면
 
@@ -24,7 +24,7 @@ C# / Windows Forms로 개발한 Windows용 Modbus RTU 데스크톱 도구입니�
 
 ## 실행 및 빌드
 
-`ModbusGetFree.exe`를 실행합니다. 빌드하려면 Windows .NET Framework 컴파일러를 사용하여 PowerShell에서 `./build.ps1`을 실행합니다. C# 소스는 `src`에 있습니다.
+`RTUDesk.exe`를 실행합니다. 빌드하려면 Windows .NET Framework 컴파일러를 사용하여 PowerShell에서 `./build.ps1`을 실행합니다. C# 소스는 `src`에 있습니다.
 
 ## 기능
 
@@ -45,6 +45,6 @@ C# / Windows Forms로 개발한 Windows용 Modbus RTU 데스크톱 도구입니�
 
 ## 자동 업데이트
 
-**도움말 → ModbusGetFree 정보**에서 업데이트를 허용하세요(기본값은 꺼짐). 새 버전이 있으면 즉시 업데이트, 백그라운드 다운로드 후 다음 실행 시 적용, 이번에는 건너뛰기 중 선택합니다. 백그라운드 선택은 이번에만 유효합니다. [업데이트 및 릴리스 안내](UPDATES.md)(영어/중국어).
+**도움말 → RTUDesk 정보**에서 업데이트를 허용하세요(기본값은 꺼짐). 새 버전이 있으면 즉시 업데이트, 백그라운드 다운로드 후 다음 실행 시 적용, 이번에는 건너뛰기 중 선택합니다. 백그라운드 선택은 이번에만 유효합니다. [업데이트 및 릴리스 안내](UPDATES.md)(영어/중국어).
 
 GitHub는 실행할 때 한 번만 확인합니다. 연결에 실패하거나 시간이 초과되면 이번 실행 중에는 재연결하거나 재시도하지 않고 다음 실행 시 다시 확인합니다. 직렬 통신에는 영향을 주지 않습니다.

@@ -1,4 +1,4 @@
-# ModbusGetFree — Data Port
+# RTUDesk — Data Port
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ The launcher defaults to the operating system display language. To choose explic
 
 ## Use the application
 
-Start `ModbusGetFree.exe`, connect and acquire normally, then open **Help > Data Port** and enable the interface. It is off by default. Each enable creates a new token; stopping invalidates it. The address is fixed to `http://127.0.0.1:18765`, listening only on this computer. No administrator privileges or firewall opening are needed. An occupied port causes a reported startup failure. Use the dialog’s demo-page action to inspect the real application snapshot. The token arrives in the URL fragment, is immediately removed, and is not saved to disk or browser local storage; the page uses no third-party scripts.
+Start `RTUDesk.exe`, connect and acquire normally, then open **Help > Data Port** and enable the interface. It is off by default. Each enable creates a new token; stopping invalidates it. The address is fixed to `http://127.0.0.1:18765`, listening only on this computer. No administrator privileges or firewall opening are needed. An occupied port causes a reported startup failure. Use the dialog’s demo-page action to inspect the real application snapshot. The token arrives in the URL fragment, is immediately removed, and is not saved to disk or browser local storage; the page uses no third-party scripts.
 
 ## Connect an external model through MCP
 
@@ -19,10 +19,10 @@ Install Python 3.9+; no third-party packages are required. Add the following com
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

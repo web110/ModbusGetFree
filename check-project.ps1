@@ -15,16 +15,18 @@ try {
     } else {
         $baseline = Invoke-ProjectGit rev-parse HEAD
         $delta = @('--cached',$baseline)
-        if (Invoke-ProjectGit diff --name-only -- src assets tests '*.ps1' docs/requirements docs/releases Release/ModbusGetFree.exe ModbusGetFree.exe) {
+        if (Invoke-ProjectGit diff --name-only -- src assets tests '*.ps1' docs/requirements docs/releases Release/RTUDesk.exe RTUDesk.exe) {
             throw 'Unstaged project changes: review and stage intended files first'
         }
     }
     $paths = @(Invoke-ProjectGit diff --name-only --no-renames @delta --)
     if (!$paths.Count) { throw 'No changes to check' }
-    if ($paths -match '(^|/)preferences\.xml$|^tests/run/|_Codex_.*\.txt$') { throw 'Personal or generated files in change set' }
+    # Allow removing a previously tracked preferences file without admitting personal data.
+    $incoming = @(Invoke-ProjectGit diff --name-only --no-renames --diff-filter=d @delta --)
+    if ($incoming -match '(^|/)preferences\.xml$|^tests/run/|_Codex_.*\.txt$') { throw 'Personal or generated files in change set' }
     $reqs = @($paths | Where-Object { $_ -match '^docs/requirements/[^/]+\.md$' -and
         $_ -notmatch '/(README|PLAN-.*)\.md$' -and (Test-Path -LiteralPath $_) })
-    $software = $paths -match '^(src/|assets/|(?:Release/)?ModbusGetFree\.exe$)'
+    $software = $paths -match '^(src/|assets/|(?:Release/)?RTUDesk\.exe$)'
     if (($software -or ($paths -match '^(tests/|[^/]+\.ps1$|\.github/workflows/)')) -and !$reqs.Count) {
         throw 'Missing changed requirement'
     }

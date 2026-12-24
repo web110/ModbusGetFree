@@ -1,4 +1,4 @@
-﻿namespace ModbusGetFree
+﻿namespace RTUDesk
 {
     /// <summary>
     /// 声明式 classic 菜单树。数字为菜单命令标识，不是 Modbus 功能码。
@@ -161,7 +161,7 @@
                 new MenuNode("&Help", 0, new MenuNode[] {
                     new MenuNode("&Help Topics", 57667),
                     new MenuNode("", 0),
-                    new MenuNode("&About ModbusGetFree...", 57664)
+                    new MenuNode("&About RTUDesk...", 57664)
                 })
             };
         }

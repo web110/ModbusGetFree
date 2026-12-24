@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Reflection;using System.Drawing;using System.Windows.Forms;using ModbusGetFree;
+﻿using System;using System.IO;using System.Linq;using System.Reflection;using System.Drawing;using System.Windows.Forms;using RTUDesk;
 class SmoothGridTests {
  static int count;static void Check(bool pass,string name){if(!pass)throw new Exception(name);count++;Console.WriteLine("PASS "+name);}
  static bool Buffered(Control control){return (bool)typeof(Control).GetProperty("DoubleBuffered",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(control,null);}

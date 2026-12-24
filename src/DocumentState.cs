@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 单个数据窗口的可序列化状态，包含读写定义、显示选项、别名和最近数据。

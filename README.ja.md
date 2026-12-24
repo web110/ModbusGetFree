@@ -1,4 +1,4 @@
-# ModbusGetFree
+# RTUDesk
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Português](README.pt.md) | [Polski](README.pl.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [한국어](README.ko.md)
 
@@ -8,9 +8,9 @@ C# / Windows Forms で開発した Windows 用 Modbus RTU デスクトップツ�
 
 ## ダウンロードと使用方法
 
-**ソフトウェアを使用するだけなら、[Release フォルダー](Release/) の内容のみをダウンロードしてください。ソースコードとテストは不要です。** [GitHub の最新リリース](https://github.com/web110/ModbusGetFree/releases/latest) から `ModbusGetFree-update.zip` をダウンロードしてすべて展開し、`ModbusGetFree.exe` を実行できます。`assets` フォルダーは実行ファイルと同じ場所に置いてください。Windows .NET Framework 4.5 以降が必要です。
+**ソフトウェアを使用するだけなら、[Release フォルダー](Release/) の内容のみをダウンロードしてください。ソースコードとテストは不要です。** [GitHub の最新リリース](https://github.com/web110/RTUDesk/releases/latest) から `RTUDesk-update.zip` をダウンロードしてすべて展開し、`RTUDesk.exe` を実行できます。`assets` フォルダーは実行ファイルと同じ場所に置いてください。Windows .NET Framework 4.5 以降が必要です。
 
-**自動更新機能**があります。**ヘルプ → ModbusGetFree について**で有効にしてください。GitHub への接続に失敗した場合、再試行は次回起動時に行います。
+**自動更新機能**があります。**ヘルプ → RTUDesk について**で有効にしてください。GitHub への接続に失敗した場合、再試行は次回起動時に行います。
 
 ## メイン画面
 
@@ -24,7 +24,7 @@ C# / Windows Forms で開発した Windows 用 Modbus RTU デスクトップツ�
 
 ## 起動とビルド
 
-`ModbusGetFree.exe` を実行します。ビルドする場合は、Windows .NET Framework コンパイラを使用して PowerShell で `./build.ps1` を実行します。C# ソースは `src` にあります。
+`RTUDesk.exe` を実行します。ビルドする場合は、Windows .NET Framework コンパイラを使用して PowerShell で `./build.ps1` を実行します。C# ソースは `src` にあります。
 
 ## 機能
 
@@ -45,6 +45,6 @@ C# / Windows Forms で開発した Windows 用 Modbus RTU デスクトップツ�
 
 ## 自動更新
 
-**ヘルプ → ModbusGetFree について** で更新を許可します（既定は無効）。新しいバージョンがある場合、今すぐ更新、バックグラウンドでダウンロードして次回起動時に適用、今回は更新しない、のいずれかを選択できます。バックグラウンド更新の選択は今回のみ有効です。[更新とリリースの手順](UPDATES.md)（英語・中国語）。
+**ヘルプ → RTUDesk について** で更新を許可します（既定は無効）。新しいバージョンがある場合、今すぐ更新、バックグラウンドでダウンロードして次回起動時に適用、今回は更新しない、のいずれかを選択できます。バックグラウンド更新の選択は今回のみ有効です。[更新とリリースの手順](UPDATES.md)（英語・中国語）。
 
 GitHub の確認は起動ごとに 1 回だけ行います。接続に失敗した場合やタイムアウトした場合、今回の実行中は再接続・再試行せず、次回起動時に再び確認します。シリアル通信には影響しません。

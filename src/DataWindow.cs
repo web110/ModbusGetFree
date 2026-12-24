@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 数据窗口的表格布局、显示刷新和周期通信。编辑、写入、日志、打印分别位于同名 partial 文件。

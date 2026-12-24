@@ -1,5 +1,5 @@
 ﻿using System.Windows.Forms;
-namespace ModbusGetFree
+namespace RTUDesk
 {
     // 将背景和文字一次性绘制到缓冲区，避免每次更新 Tx 时先擦除背景。
     sealed class BufferedLabel : Label

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Globalization;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 寄存器与显示值之间的转换，集中处理整数、浮点数、字节/字序和数值缩放。

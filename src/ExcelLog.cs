@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 通过 Excel COM 创建并写入日志工作簿；停止时释放引用，保留工作簿供用户保存。

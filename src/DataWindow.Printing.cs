@@ -4,7 +4,7 @@ using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 打印文档生成、分页、打印预览和页面设置。

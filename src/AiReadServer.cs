@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     // Deliberately small HTTP/1.1 GET service: one request per connection, bounded
     // headers/time/workers; never dispatches operations to the UI or device bus.

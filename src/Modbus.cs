@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 纯 Modbus 报文处理：CRC、组帧、响应校验、数据解码及高级功能解析，不访问界面或串口。

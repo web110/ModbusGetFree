@@ -1,4 +1,4 @@
-﻿using System;using System.IO;using System.Linq;using System.Drawing;using System.Reflection;using System.Threading.Tasks;using System.Windows.Forms;using ModbusGetFree;
+﻿using System;using System.IO;using System.Linq;using System.Drawing;using System.Reflection;using System.Threading.Tasks;using System.Windows.Forms;using RTUDesk;
 class TestCenterFixTests{
  static int checks;static string folder;
  static void Check(bool pass,string text){if(!pass)throw new Exception(text);checks++;Console.WriteLine("PASS "+text);}

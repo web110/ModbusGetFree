@@ -5,7 +5,7 @@ using System.IO.Ports;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 串口连接与共享 RTU 通道。通过信号量保证同一时刻只有一个请求；同时提供无硬件演示从站。

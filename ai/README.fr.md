@@ -1,4 +1,4 @@
-# ModbusGetFree — Port de données
+# RTUDesk — Port de données
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ Le lanceur utilise par défaut la langue d’affichage du système. Pour la choi
 
 ## Logiciel réel
 
-Lancez `ModbusGetFree.exe`, connectez et acquérez normalement, puis ouvrez **Aide > Port de données** et activez l’interface. Désactivée par défaut, elle génère un nouveau jeton à chaque activation ; l’arrêt l’invalide. Elle écoute uniquement sur cet ordinateur : `http://127.0.0.1:18765`. Aucun droit administrateur ni ouverture du pare-feu nécessaire. Un port occupé provoque un échec signalé. Ouvrez la page depuis le dialogue pour vérifier l’instantané réel. Le jeton arrive dans le fragment URL, aussitôt effacé, sans stockage disque ni stockage local du navigateur. Aucun script tiers.
+Lancez `RTUDesk.exe`, connectez et acquérez normalement, puis ouvrez **Aide > Port de données** et activez l’interface. Désactivée par défaut, elle génère un nouveau jeton à chaque activation ; l’arrêt l’invalide. Elle écoute uniquement sur cet ordinateur : `http://127.0.0.1:18765`. Aucun droit administrateur ni ouverture du pare-feu nécessaire. Un port occupé provoque un échec signalé. Ouvrez la page depuis le dialogue pour vérifier l’instantané réel. Le jeton arrive dans le fragment URL, aussitôt effacé, sans stockage disque ni stockage local du navigateur. Aucun script tiers.
 
 ## Client MCP
 
@@ -19,10 +19,10 @@ Python 3.9+ est nécessaire, sans paquet supplémentaire. Ajoutez la configurati
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

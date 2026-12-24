@@ -4,7 +4,7 @@ using System.Windows.Forms;
 using System.Text.RegularExpressions;
 using System.Runtime.CompilerServices;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     // Only presentation text is translated. Editable fields and register cells are never changed.
     public static partial class Language
@@ -341,7 +341,7 @@ Protocol Addresses (Base &0)=协议地址（从 0 开始）(&0)
 &Arrange Icons=排列图标(&A)
 &Help=帮助(&H)
 &Help Topics=帮助主题(&H)
-&About ModbusGetFree...=关于 ModbusGetFree(&A)...
+&About RTUDesk...=关于 RTUDesk(&A)...
 OK=确定
 Cancel=取消
 Apply=应用
@@ -473,8 +473,8 @@ Use finite values and nonzero scale.=请输入有限数值，比例不能为零�
 Quick Connect=快速连接
 Values=数值
 Help Topics=帮助主题
-About ModbusGetFree=关于 ModbusGetFree
-ModbusGetFree — Modbus RTU desktop utility=ModbusGetFree — Modbus RTU 桌面工具
+About RTUDesk=关于 RTUDesk
+RTUDesk — Modbus RTU desktop utility=RTUDesk — Modbus RTU 桌面工具
 MIT license=MIT 许可证
 GitHub project=GitHub 项目
 Open GitHub=打开 GitHub
@@ -509,7 +509,7 @@ Series 12=曲线 12
         public static DialogResult Show(string text, string caption)
         { return MessageBox.Show(Language.Text(text), Language.Text(caption)); }
         public static DialogResult Show(IWin32Window owner, string text)
-        { return Show(owner, text, "ModbusGetFree"); }
+        { return Show(owner, text, "RTUDesk"); }
         public static DialogResult Show(IWin32Window owner, string text, string caption)
         { return Show(owner, text, caption, MessageBoxButtons.OK); }
         public static DialogResult Show(IWin32Window owner, string text, string caption, MessageBoxButtons buttons)

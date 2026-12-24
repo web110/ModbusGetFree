@@ -7,7 +7,7 @@ using System.Security;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     public sealed class SerialPortEntry
     {

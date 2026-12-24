@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// classic 菜单和工具栏的建立、勾选/启用状态，以及菜单命令到实际功能的分发。
@@ -617,7 +617,7 @@ namespace ModbusGetFree
             }
             catch (Exception ex)
             {
-                LocalMessageBox.Show(this, ex.Message, "ModbusGetFree", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LocalMessageBox.Show(this, ex.Message, "RTUDesk", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

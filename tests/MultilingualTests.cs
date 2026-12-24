@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Xml.Serialization;
-using ModbusGetFree;
+using RTUDesk;
 class MultilingualTests
 {
     static void Check(bool ok, string message) { if (!ok) throw new Exception(message + " [" + Language.Code + "]"); }

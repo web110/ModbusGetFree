@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>通信捕获窗口。停止捕获只影响此窗口，不停止各数据窗口的轮询。</summary>
     public class TrafficWindow : Form

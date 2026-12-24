@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>参考兼容文件 TC：可编辑命令列表、可选校验、原始收发记录。发送不改变轮询定义。</summary>
     public class TestCenterWindow : Form

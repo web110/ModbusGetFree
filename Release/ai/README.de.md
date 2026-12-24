@@ -1,4 +1,4 @@
-# ModbusGetFree — Datenschnittstelle
+# RTUDesk — Datenschnittstelle
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Português](README.pt.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
 
@@ -10,7 +10,7 @@ Standardmäßig wird die Anzeigesprache des Betriebssystems verwendet. Wählen S
 
 ## Echte Anwendung
 
-Starten Sie `ModbusGetFree.exe`, verbinden und erfassen Sie wie gewohnt. Öffnen Sie **Hilfe > Datenschnittstelle** und aktivieren Sie sie. Standardmäßig ist sie aus. Jede Aktivierung erzeugt ein neues Token, das beim Stoppen ungültig wird. Sie lauscht nur lokal auf `http://127.0.0.1:18765`; Administratorrechte oder Firewallfreigaben sind nicht nötig. Ein belegter Port führt zu einer gemeldeten Startfehlermeldung. Öffnen Sie die Seite im Dialog, um den tatsächlichen Anwendungsschnappschuss zu prüfen. Das Token kommt im URL-Fragment, wird sofort daraus entfernt und weder auf Datenträger noch im lokalen Browserspeicher abgelegt. Keine Drittanbieterskripte.
+Starten Sie `RTUDesk.exe`, verbinden und erfassen Sie wie gewohnt. Öffnen Sie **Hilfe > Datenschnittstelle** und aktivieren Sie sie. Standardmäßig ist sie aus. Jede Aktivierung erzeugt ein neues Token, das beim Stoppen ungültig wird. Sie lauscht nur lokal auf `http://127.0.0.1:18765`; Administratorrechte oder Firewallfreigaben sind nicht nötig. Ein belegter Port führt zu einer gemeldeten Startfehlermeldung. Öffnen Sie die Seite im Dialog, um den tatsächlichen Anwendungsschnappschuss zu prüfen. Das Token kommt im URL-Fragment, wird sofort daraus entfernt und weder auf Datenträger noch im lokalen Browserspeicher abgelegt. Keine Drittanbieterskripte.
 
 ## MCP-Client
 
@@ -19,10 +19,10 @@ Python 3.9+ ist erforderlich, ohne Zusatzpakete. Fügen Sie die folgende vollst�
 ```json
 {
   "mcpServers": {
-    "modbusgetfree": {
+    "rtudesk": {
       "command": "C:\\Python\\python.exe",
       "args": [
-        "D:\\7.Git_Files\\SW\\PC_SW\\ModbusGetFree\\ai\\modbus_mcp.py"
+        "C:\\Tools\\RTUDesk\\ai\\modbus_mcp.py"
       ],
       "env": {
         "MODBUS_AI_URL": "http://127.0.0.1:18765",

@@ -6,7 +6,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Sign in to GitHub CLI first.' }
     $remote = & git remote get-url origin 2>$null
     if (!$remote) {
-        & gh repo create ModbusGetFree --public --source . --remote origin --push
+        & gh repo create RTUDesk --public --source . --remote origin --push
         if ($LASTEXITCODE -ne 0) { throw 'Repository creation failed.' }
     }
     $url = & gh repo view --json url --jq .url

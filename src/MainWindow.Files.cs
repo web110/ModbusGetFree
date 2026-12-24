@@ -5,7 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 工作区、单窗口文件和偏好配置的保存、载入及参数校验。
@@ -71,7 +71,7 @@ namespace ModbusGetFree
 
                 workspacePath = target;
                 dirty = false;
-                Text = "ModbusGetFree — " + Path.GetFileName(target);
+                Text = "RTUDesk — " + Path.GetFileName(target);
                 return true;
             }
             catch (Exception ex)
@@ -135,7 +135,7 @@ namespace ModbusGetFree
 
                         workspacePath = d.FileName;
                         dirty = false;
-                        Text = "ModbusGetFree — " + Path.GetFileName(workspacePath);
+                        Text = "RTUDesk — " + Path.GetFileName(workspacePath);
                     }
                     catch (Exception ex)
                     {
@@ -248,7 +248,7 @@ namespace ModbusGetFree
                     Connection = Settings,
                     AutoConnect = autoConnect,
                     AllowUpdates = allowUpdates,
-                    Language = ModbusGetFree.Language.Code,
+                    Language = RTUDesk.Language.Code,
                     Default = defaultDocument,
                     Recent = recentFiles
                 };

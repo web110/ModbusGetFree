@@ -5,7 +5,7 @@ using System.IO;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 
-namespace ModbusGetFree
+namespace RTUDesk
 {
     /// <summary>
     /// 表格粘贴、别名剪切、配色及独立数据窗口文件保存。
@@ -20,7 +20,7 @@ namespace ModbusGetFree
             {
                 using (var d = new SaveFileDialog
                 {
-                    Filter = "ModbusGetFree document (*.mpdoc)|*.mpdoc|Modbus Poll v7 (*.mbp)|*.mbp|Modbus Poll v9 (*.mbp)|*.mbp|Modbus Poll v12 XML (*.mbp)|*.mbp",
+                    Filter = "RTUDesk document (*.mpdoc)|*.mpdoc|Modbus Poll v7 (*.mbp)|*.mbp|Modbus Poll v9 (*.mbp)|*.mbp|Modbus Poll v12 XML (*.mbp)|*.mbp",
                     FilterIndex = version == 7 ? 2 : version == 9 ? 3 : version == 12 ? 4 : 1,
                     FileName = file == null ? State.Title : Path.GetFileNameWithoutExtension(file),
                     AddExtension = true,
