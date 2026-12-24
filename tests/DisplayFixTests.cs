@@ -31,6 +31,16 @@ class DisplayFixTests {
  Check(Convert.ToString(doc.Grid[1,0].Value)=="(?2) 0x0232","grid uses reference Hex-ASCII text");
  Check(Convert.ToString(doc.Grid[1,1].Value)=="0.00979449"&&Convert.ToString(doc.Grid[1,3].Value)=="102098","grid uses six digit float display");
  Check(doc.DisplayGroup(2)=="--"&&doc.DisplayGroup(4)=="--","continuations unchanged");
+ Check((double)ExcelLog.DisplayCell(doc,1)==0.00979449 && (double)ExcelLog.DisplayCell(doc,3)==102098,"Excel logs displayed floats as numbers");
+ Check(doc.GroupStarts().SequenceEqual(new[]{0,1,3,5,6,7,8,9}),"Excel columns skip float continuations");
+ string csv=Path.Combine(args[0],"display-log.csv");
+ var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+ typeof(DataWindow).GetMethod("BeginCsvLog",flags).Invoke(doc,new object[]{csv});
+ typeof(DataWindow).GetMethod("AppendLog",flags).Invoke(doc,null);
+ doc.StopTextLog();
+ string[] lines=File.ReadAllLines(csv);
+ Check(lines.Length==4 && lines[1].Contains("Poll definition") && lines[2].StartsWith(",\"版本\",\"EC (mS/cm)\",\"电阻率 (Ω·cm)\""),"CSV headers and aliases");
+ Check(lines[3].Split(',').Length==9 && lines[3].Contains(",(?2) 0x0232,0.00979449,102098,") && !lines[3].Contains("--"),"CSV single display row");
  Check(doc.FormatGroup(1)!="0.00979449","chart log and editor retain high precision path");
  Check(doc.Grid[1,3].Style.ForeColor.ToArgb()==Color.Red.ToArgb(),"conditional colors compare full precision instead of rounded display");
  Check(doc.Grid[0,0].InheritedStyle.Alignment==DataGridViewContentAlignment.MiddleRight,"alias right aligned");

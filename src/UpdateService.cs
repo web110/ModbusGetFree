@@ -16,8 +16,8 @@ using System.Xml.Serialization;
 
 [assembly: AssemblyTitle("RTUDesk")]
 [assembly: AssemblyProduct("RTUDesk")]
-[assembly: AssemblyVersion("1.18.0.0")]
-[assembly: AssemblyFileVersion("1.18.0.0")]
+[assembly: AssemblyVersion("1.22.0.0")]
+[assembly: AssemblyFileVersion("1.22.0.0")]
 namespace RTUDesk
 {
     public sealed class UpdateRelease

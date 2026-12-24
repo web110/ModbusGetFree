@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace RTUDesk
@@ -73,9 +75,7 @@ namespace RTUDesk
                 {
                     try
                     {
-                        File.WriteAllText(d.FileName, "Timestamp,Slave,Function,Address,Name,RawUInt16\r\n",
-                             System.Text.Encoding.UTF8);
-                        csvLog = d.FileName;
+                        BeginCsvLog(d.FileName);
                         lastMessage = "Logging: " + Path.GetFileName(csvLog);
                         UpdateSummary();
                     }
@@ -87,18 +87,50 @@ namespace RTUDesk
             }
         }
 
+        internal string PollDefinition()
+        {
+            var state = State;
+            return string.Format(CultureInfo.InvariantCulture,
+                "Poll definition: ID = {0}, Function = {1:00}, Address = {2}, ScanRate = {3}",
+                state.Unit, state.Function, state.Address, state.ScanRate);
+        }
+
+        int[] csvStarts;
+        string csvDefinition;
+
+        static string CsvText(string value)
+        {
+            value = value ?? "";
+            string trimmed = value.TrimStart();
+            if (trimmed.Length > 0 && "=+-@".IndexOf(trimmed[0]) >= 0) value = "'" + value;
+            return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
+
+        void BeginCsvLog(string path)
+        {
+            csvStarts = GroupStarts().ToArray();
+            csvDefinition = PollDefinition();
+            string title = string.IsNullOrWhiteSpace(State.Title) ? "RTU Log" : State.Title;
+            string aliases = string.Join(",", csvStarts.Select(i => CsvText(State.Names[i])));
+            File.WriteAllLines(path, new[] { CsvText(title), CsvText(csvDefinition), "," + aliases },
+                System.Text.Encoding.UTF8);
+            csvLog = path;
+        }
+
+        string CsvValue(int index)
+        {
+            string value = DisplayGroup(index);
+            return value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) < 0 ? value : CsvText(value);
+        }
+
         void AppendLog()
         {
-            var lines = new List<string>();
-            string now = DateTime.Now.ToString("o");
-            for (int i = 0; i < StorageQuantity; i++)
-            {
-                lines.Add(now + "," + State.Unit + "," + State.Function + ","
-                    + (State.Address + (EnronActive ? i / 2 : i)) + ",\"" + (State.Names[i] ?? "").Replace("\"",
-                     "\"\"") + "\"," + State.Values[i]);
-            }
+            if (csvDefinition != PollDefinition() || !csvStarts.SequenceEqual(GroupStarts()))
+                throw new IOException("Poll definition or data columns changed. Restart logging.");
 
-            File.AppendAllLines(csvLog, lines, System.Text.Encoding.UTF8);
+            string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
+            string values = string.Join(",", csvStarts.Select(CsvValue));
+            File.AppendAllText(csvLog, now + "," + values + Environment.NewLine, System.Text.Encoding.UTF8);
         }
 
         public void StartTextLog()

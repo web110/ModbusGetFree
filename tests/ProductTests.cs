@@ -5,12 +5,51 @@ class ProductTests
  static void Check(bool ok,string label){if(!ok)throw new Exception(label);count++;Console.WriteLine("PASS "+label);}
  static T Find<T>(Control c,string name)where T:Control{return (T)c.Controls.Find(name,true).First();}
  [STAThread]static void Main(string[] args){output=args[0];Application.EnableVisualStyles();var host=new MainWindow(true);host.Shown+=async(s,e)=>{try{await Run(host);Console.WriteLine("Checks: "+count+"; Exit: 0");Environment.Exit(0);}catch(Exception ex){Console.WriteLine(ex);Environment.Exit(1);}};Application.Run(host);}
+ static byte[] Frame(PictureBox icon)
+ {
+  using(var image=new Bitmap(icon.Width,icon.Height))
+  using(var stream=new MemoryStream()){
+   icon.DrawToBitmap(image,icon.ClientRectangle);
+   image.Save(stream,System.Drawing.Imaging.ImageFormat.Png);
+   return stream.ToArray();
+  }
+ }
+ static void TestHover(PictureBox icon)
+ {
+  var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+  var type=icon.GetType();
+  var tick=type.GetMethod("Advance",flags);
+  Action settle=()=>{for(int n=0;n<32;n++)tick.Invoke(icon,new object[]{null,EventArgs.Empty});};
+  Action leave=()=>{type.GetMethod("OnMouseLeave",flags).Invoke(icon,new object[]{EventArgs.Empty});settle();};
+  Action<int,int> move=(x,y)=>{type.GetMethod("OnMouseMove",flags).Invoke(icon,new object[]{new MouseEventArgs(MouseButtons.None,0,x,y,0)});settle();};
+  leave();
+  var original=Frame(icon);
+  move(icon.Width/3,icon.Height/3);
+  var hover=Frame(icon);
+  Check(!original.SequenceEqual(hover),"pointer deforms icon");
+  move(icon.Width*2/3,icon.Height*3/4);
+  Check(!hover.SequenceEqual(Frame(icon)),"deformation follows pointer");
+  leave();
+  Check(original.SequenceEqual(Frame(icon)),"icon restores exactly");
+ }
  static async Task Run(MainWindow host)
  {
   var help=host.Controls.OfType<MenuStrip>().Single().Items.OfType<ToolStripMenuItem>().Last();
   var helpItems=help.DropDownItems.OfType<ToolStripMenuItem>().Select(i=>i.Text.Replace("&","")).ToArray();
   Check(helpItems.Length==3&&helpItems[0]=="Help Topics"&&helpItems[1]=="Data Port"&&helpItems[2].Contains("About RTUDesk"),"Help has topics, Data Port and About");
   Check(host.Text.StartsWith("RTUDesk")&&host.Icon!=null,"product title and application icon");
+  host.BeginInvoke(new Action(()=>{
+   var about=Application.OpenForms.OfType<EditorDialog>().Single();
+   try {
+    var icon=Find<PictureBox>(about,"AboutIcon");
+    var address=Find<TextBox>(about,"RepositoryUrl");
+    Check(icon.Visible && icon.Image!=null && icon.Image.Width==128 && icon.Width>=100 && icon.Height>=100,"large About icon");
+    Check(icon.Bottom<address.Top && address.Right>=icon.Right && Find<CheckBox>(about,"AllowUpdates").Visible,"About layout");
+    TestHover(icon);
+   } catch(Exception ex){Console.WriteLine(ex);Environment.Exit(1);}
+   finally {about.Close();}
+  }));
+  help.DropDownItems.OfType<ToolStripMenuItem>().Last().PerformClick();
   var doc=host.NewDocument(new DocumentState{Disabled=true});host.Settings.Demo=true;await host.QuickConnect();
   foreach(int fn in new[]{5,6,15,16,17,22,23})using(var d=new FunctionDialog(host,fn))
   {

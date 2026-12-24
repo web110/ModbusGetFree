@@ -7,7 +7,7 @@ namespace RTUDesk
 {
     public static class AppBrand
     {
-        public const string Version = "1.18";
+        public const string Version = "1.22";
         public static Icon LoadIcon()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets", "branding", "app.ico");
@@ -46,10 +46,15 @@ namespace RTUDesk
         void ShowAbout()
         {
             using (var dialog = new EditorDialog("About RTUDesk", 250))
+            using (var largeIcon = new Icon(dialog.Icon, 128, 128))
+            // Decode the native icon handle; Framework ToBitmap misreads PNG-backed ICO frames.
+            using (var nativeIcon = Icon.FromHandle(largeIcon.Handle))
+            using (var logo = nativeIcon.ToBitmap())
             {
                 dialog.ClientSize = new Size(680, 350);
-                var panel = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 1, RowCount = 9 };
+                var panel = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 2, RowCount = 9 };
                 panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+                panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 148));
                 panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
                 panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
                 panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
@@ -65,9 +70,17 @@ namespace RTUDesk
                 panel.Controls.Add(new Label { Text = "Copyright © 2026 Jim NI", AutoSize = true }, 0, 3);
                 var license = new Label { Text = "MIT license", AutoSize = true };
                 panel.Controls.Add(license, 0, 4);
+                var icon = new AboutIcon
+                {
+                    Name = "AboutIcon", Image = logo, SizeMode = PictureBoxSizeMode.Zoom,
+                    Size = new Size(128, 128), Anchor = AnchorStyles.None, TabStop = false
+                };
+                panel.Controls.Add(icon, 1, 0);
+                panel.SetRowSpan(icon, 5);
                 panel.Controls.Add(new Label { Text = "GitHub project", AutoSize = true }, 0, 5);
                 var address = new TextBox { Name = "RepositoryUrl", Text = AppBrand.RepositoryUrl, ReadOnly = true, Dock = DockStyle.Fill, BackColor = SystemColors.Window };
                 panel.Controls.Add(address, 0, 6);
+                panel.SetColumnSpan(address, 2);
                 var actions = new FlowLayoutPanel { Dock = DockStyle.Fill };
                 var open = new Button { Text = "Open GitHub", AutoSize = true };
                 open.Click += (s, e) => Process.Start(new ProcessStartInfo(address.Text) { UseShellExecute = true });
@@ -75,9 +88,11 @@ namespace RTUDesk
                 copy.Click += (s, e) => { address.SelectAll(); address.Focus(); address.Copy(); };
                 actions.Controls.Add(open); actions.Controls.Add(copy);
                 panel.Controls.Add(actions, 0, 7);
+                panel.SetColumnSpan(actions, 2);
                 var updates = new CheckBox { Name = "AllowUpdates", Text = "Allow updates: check GitHub at startup", AutoSize = true, Checked = allowUpdates };
                 updates.CheckedChanged += (s, e) => { allowUpdates = updates.Checked; SavePreferences(); if (!allowUpdates && updateDownload != null) updateDownload.Cancel(); };
                 panel.Controls.Add(updates, 0, 8);
+                panel.SetColumnSpan(updates, 2);
                 dialog.Controls.Clear(); dialog.Controls.Add(panel);
                 dialog.ShowDialog(this);
             }
